@@ -34,6 +34,12 @@ namespace NaRoom
         // Local cushion centres measured on the imported meshes, facing -Z.
         internal static (int count,float spacing,float height,float z) Profile(string model)
         {
+            if(model!=null && model.StartsWith("user_",System.StringComparison.Ordinal))
+            {
+                var item=FurnitureCard.Get(model);
+                if(!item.mesh || item.seatCount<1 || item.seatCount>4)return default;
+                return (item.seatCount,item.mesh.bounds.size.x/item.seatCount,item.seatHeight,0f);
+            }
             switch(model)
             {
                 case "Sofa_01": return (2,.68f,.38f,-.065f);

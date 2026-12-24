@@ -3,9 +3,9 @@
 <p align="center">给 VRChat 地图作者用的 Unity 户型编辑器</p>
 
 <p align="center">
-  <a href="https://github.com/chris0214/NaBox/releases/download/v0.1.0/NaRoom-0.1.0.unitypackage"><strong>下载 Unity 安装包</strong></a>　·
+  <a href="https://github.com/chris0214/NaBox/releases/download/v0.4.0/NaBox-0.4.0.unitypackage"><strong>下载 NaBox 0.4.0</strong></a>　·
   <a href="Docs/Guide.md">使用指南</a>　·
-  <a href="https://github.com/chris0214/NaBox/releases">版本记录</a>
+  <a href="CHANGELOG.md">更新记录</a>
 </p>
 
 ![日式庭院的错层屋顶和回廊](Docs/Images/japanese-courtyard.png)
@@ -14,10 +14,12 @@
 
 ## 开始搭房子
 
-用 Unity 2022.3.22f1（内置渲染管线）导入安装包，打开 **工具 → NaRoom → 打开设计或样板**。
+在 Unity 2022.3.22f1（内置渲染管线）中导入安装包，打开 **工具 → NaRoom → 打开设计或样板**。
 
-- **从零开始**　选「新建空白户型」，用「房间」在平面上拖出一个矩形。
-- **改一套现成的**　打开「原木复式」，点「存副本」。选中一楼的楼梯，拖动末端的圆箭头，二楼的洞口也会跟着转。
+- **从零开始**　选「新建空白场景」，用「房间」拖出第一个矩形。
+- **在已有地图里搭建**　选一套样板，点「放入当前场景」。按 R 转向，左键放下。每栋房子都能单独编辑。
+
+房子搭好后，可以换上自己的材质，摆放静态家具，给门窗设置平开或推拉。接入 VRChat Worlds SDK 后，还能设置门窗同步和座位。
 
 ## 样板住宅
 

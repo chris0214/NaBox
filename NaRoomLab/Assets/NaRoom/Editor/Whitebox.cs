@@ -303,7 +303,7 @@ namespace NaRoom
                     c.a=.28f;
                     for(int axis=0;axis<3;axis++) if(axis!=pressed.axis)
                     {
-                        bool positive=view.camera.transform.position[axis]>bounds.center[axis];
+                        bool positive=SiteLocal(view.camera.transform.position)[axis]>bounds.center[axis];
                         var point=bounds.min;
                         if(positive) point[axis]=bounds.max[axis];
                         int u=(axis+1)%3,v=(axis+2)%3;

@@ -56,6 +56,7 @@ namespace NaRoom
         void PreviewModule(SceneView view)
         {
             SyncPlanLock(view);
+            UpdateCeilingView(view);
             UpdateSection(view);
             if(Event.current.type!=EventType.Repaint) return;
             FinishPreviewCamera(previewCamera);
@@ -82,7 +83,7 @@ namespace NaRoom
                 previewLayout=partEdit;
             }
             for(int i=0;i<previewMaterials.Length;i++)
-                Graphics.DrawMesh(previewMesh,Matrix4x4.Translate(StoreyOffset),previewMaterials[i],0,view.camera,i);
+                Graphics.DrawMesh(previewMesh,SheetMatrix,previewMaterials[i],0,view.camera,i);
             previewCamera=view.camera;
             mutedRenderer=renderer;
             mutedRenderer.forceRenderingOff=true;

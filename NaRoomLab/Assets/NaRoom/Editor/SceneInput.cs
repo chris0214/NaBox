@@ -41,16 +41,16 @@ namespace NaRoom
                 {
                     if(index>=target.owned.Count || !target.owned[index]) continue;
                     var body=target.owned[index].GetComponent<MeshCollider>();
-                    if(body && body.Raycast(new Ray(ray.origin+StoreyOffset,ray.direction),out var hit,nearest))
+                    if(body && body.Raycast(SiteRay(ray),out var hit,nearest))
                     {
                         nearest=hit.distance;
-                        result=new FaceHit{block=b,point=hit.point-StoreyOffset,axis=1,positive=true};
+                        result=new FaceHit{block=b,point=SiteLocal(hit.point),axis=1,positive=true};
                         if(b.kind==Part.Wall && Mathf.Abs(hit.normal.y)<.5f)
                         {
                             var w=target.plan.GetWall(b.source);
                             var q=new PlanPoint(result.point.x*1000,result.point.z*1000);
                             var n=w.vertical?w.NormalDir:w.Direction(w.Project(q)).Left;
-                            double dot=hit.normal.x*n.x+hit.normal.z*n.z;
+                            var normal=SheetDir(hit.normal);double dot=normal.x*n.x+normal.z*n.z;
                             if(Math.Abs(dot)>.9){result.axis=w.vertical?0:2;result.positive=dot>0;}
                         }
                     }
@@ -212,9 +212,10 @@ namespace NaRoom
 
         void SceneGUI(SceneView view)
         {
+            if(SiteInput(view))return;
             if(!target || EditorApplication.isPlayingOrWillChangePlaymode ||
                 target.gameObject.scene!=SceneManager.GetActiveScene()) return;
-            using(var scope=new Handles.DrawingScope(Matrix4x4.Translate(StoreyOffset))) SheetGUI(view);
+            using(var scope=new Handles.DrawingScope(SheetMatrix)) SheetGUI(view);
         }
 
         void SheetGUI(SceneView view)

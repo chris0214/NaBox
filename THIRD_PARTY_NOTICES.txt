@@ -1,4 +1,4 @@
-NaRoom 0.1.0  |  Third-party assets
+NaBox 0.4.0  |  Third-party assets
 The MIT license covers NaRoom code and original project content. The external meshes and textures below retain CC0 1.0. These notices also apply to derived materials, furniture cards and embedded scene meshes. No provider endorses this tool.
 CC0 1.0 Universal  https://creativecommons.org/publicdomain/zero/1.0/
 MIT  https://opensource.org/license/mit

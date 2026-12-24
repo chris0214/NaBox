@@ -84,8 +84,9 @@ namespace NaRoom
             U.Fill(new Rect(0,0,position.width,position.height),U.Navy);
             var title=mode==Mode.Furniture?(decorId!=0?"调整家具":"摆家具"):mode==Mode.Parts?
                 (partID!=0?"调整"+PartNames[(int)draft.kind]:"建筑构件"):mode==Mode.Finish?"换材质":mode==Mode.Smart?"搭房子":Names[(int)mode];
-            U.Label(new Rect(14,5,position.width-88,37),title,Color.white,18,true);
-            if(U.Button(new Rect(position.width-72,8,61,27),"设计 ▾")){projectPicker=true;return;}
+            U.Label(new Rect(14,5,position.width-148,37),title,Color.white,18,true);
+            if(U.Button(new Rect(position.width-78,8,70,28),"退出设计")){ExitDesign();return;}
+            if(U.Button(new Rect(position.width-142,8,60,28),"设计 ▾")){projectPicker=true;return;}
             bool staged=stagingPart||swapCard;
             float end=staged?56:0;
             GUILayout.Space(45);
@@ -103,7 +104,11 @@ namespace NaRoom
                 if(mode==Mode.Furniture) Library();
                 else if(mode==Mode.Parts) Components();
                 else if(mode==Mode.Finish) FinishesPanel();
-                else if(mode==Mode.Smart || mode==Mode.Room || mode==Mode.Split) House();
+                else if(mode==Mode.Smart || mode==Mode.Room || mode==Mode.Split)
+                {
+                    if(mode==Mode.Smart && selected==0 && solidId==0)BuildingTools();
+                    House();
+                }
                 else if(mode==Mode.Divide)
                 {
                     U.Title("只拉一段墙");
@@ -277,6 +282,43 @@ namespace NaRoom
             int move=(room==w.minus?1:-1)*(goal-span);
             SafeEdit(()=>FurniturePlacement.MoveWall(target.plan,w.id,move,out _),"调整净尺寸");
         }
+        bool OpeningOptions()
+        {
+            if(!draft.Frame || draft.kind==FixtureKind.Door && draft.style==0)return false;
+            var f=draft;
+            if(partID!=0 && target.plan.PortalAt(f.anchor).path.bow!=0)
+            {
+                U.Note("弧墙使用固定门窗。直墙和斜墙可以开合。");
+                return false;
+            }
+            if(U.Action(f.Operable?"可交互 · 点击关闭":"启用开合交互",f.Operable))
+            {
+                f.interactive=!f.interactive;
+                if(f.interactive && f.craft==Craft.Kyoto)f.sliding=true;
+                RevisePart(f);return true;
+            }
+            if(!f.Operable)return false;
+            int way=U.Options(new[]{"平开","推拉"},f.sliding?1:0,2);
+            if(way>=0)f.sliding=way==1;
+            if(f.sliding)U.Note("门窗沿墙面向外滑，请在旁边留出一扇的宽度。");
+            else
+            {
+                int angle=EditorGUILayout.IntSlider("开合角度 (°)",f.Swing,15,110);
+                if(angle!=f.Swing)f.swingDegrees=angle;
+            }
+            int ms=EditorGUILayout.IntSlider("开合用时 (毫秒)",f.DurationMs,150,2000);
+            if(ms!=f.DurationMs)f.motionMs=ms;
+#if UDONSHARP
+            int sync=U.Options(new[]{"所有人同步","仅自己"},f.localOnly?1:0,2);
+            if(sync>=0)f.localOnly=sync==1;
+            U.Note("在 VRChat 里对准门窗使用交互键。");
+#else
+            U.Note("试走时对准门窗按 E。安装 Worlds SDK 后重新生成可在 VRChat 使用。");
+#endif
+            if(f.Equals(draft))return false;
+            RevisePart(f);return true;
+        }
+
         void Components()
         {
             if(!stagingPart && partID==0)
@@ -327,6 +369,7 @@ namespace NaRoom
             }
             if(partID==0 && draft.kind==FixtureKind.Roof)
                 SetRoofScope(U.Options(RoofScopes,roomRoof?1:0,2));
+            if(!stagingPart && OpeningOptions())return;
             if(partID!=0 && !stagingPart && PartCommands((title,on)=>U.Action(title,on)))return;
             if(draft.CanDress)
             {
@@ -374,15 +417,36 @@ namespace NaRoom
         void FinishesPanel()
         {
             int n=U.Options(Coats,finishPart,2);
-            if(n>=0){finishPart=n;if(n==2)TurnView(SceneView.lastActiveSceneView,false);}
-            U.Title("材质");
+            if(n>=0)ChooseFinish(n);
+            if(PaintingCeiling)
+            {
+                var v=SceneView.lastActiveSceneView;
+                if(U.Action(ceilingVisible?"返回室内俯视":"看天花板",true))
+                {
+                    if(ceilingVisible && v)EditingView(v,false);
+                    else SeeCeiling();
+                }
+                dropMM=EditorGUILayout.IntSlider("下移 (mm)",dropMM,0,1000);
+            }
+            U.Title("我的材质");
+            var mat=(Material)EditorGUILayout.ObjectField(customCoat,typeof(Material),false);
+            if(mat!=customCoat)
+            {
+                if(mat && !AssetDatabase.GetAssetPath(mat).EndsWith(".mat",StringComparison.OrdinalIgnoreCase))
+                    error="请从 Project 拖入独立 .mat 材质。";
+                else {customCoat=mat;eraseCoat=false;error=hint=null;}
+            }
+            U.Note("按表面尺寸平铺，可拖入项目里的 .mat 文件。");
+            repeatMM=EditorGUILayout.IntSlider("平铺 (mm)",repeatMM,50,5000);
+            textureAngle=EditorGUILayout.IntSlider("旋转 (°)",textureAngle,-180,180);
+            U.Title("内置材质");
             for(int i=0;i<CoatingKeys.Length;i+=2)
             {
                 var r=U.Row(73);float unit=(r.width+4)/2;
                 for(int j=i;j<Mathf.Min(i+2,CoatingKeys.Length);j++)
                 {
                     var tile=new Rect(r.x+unit*(j-i),r.y,unit-4,69);
-                    if(GUI.Button(tile,GUIContent.none,GUIStyle.none)){finishChoice=j;customCoat=null;eraseCoat=false;}
+                    if(GUI.Button(tile,GUIContent.none,GUIStyle.none)){finishChoice=j;customCoat=null;eraseCoat=false;hint=error=null;}
                     bool active=!eraseCoat && !customCoat && finishChoice==j;
                     U.Fill(tile,active?U.Mint:U.Panel);
                     var pic=new Rect(tile.x+3,tile.y+3,tile.width-6,40);
@@ -426,6 +490,7 @@ namespace NaRoom
             }
             else
             {
+                if(FurnitureImport())return;
                 decorKind=EditorGUILayout.Popup(decorKind,DecorKinds);
                 if(U.Action(wallSnap?"靠墙吸附 · 开":"靠墙吸附 · 关",wallSnap))wallSnap=!wallSnap;
                 if(U.Action(surfaceSnap?"放上桌面 · 开":"放上桌面 · 关",surfaceSnap))surfaceSnap=!surfaceSnap;

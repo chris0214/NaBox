@@ -57,15 +57,16 @@ namespace NaRoom
                 return;
             }
             var root = doc.output.transform;
-            if (root.parent || root.position != doc.Offset || root.rotation != Quaternion.identity ||
+            if (root.parent || root.position != doc.Offset || root.rotation != doc.Turn ||
                 root.localScale != Vector3.one || root.gameObject.scene != doc.gameObject.scene ||
                 root.GetComponents<Component>().Length != 1)
                 throw new LayoutError("生成根节点已改动，请还原位置、层级和组件后重试。");
             var owned = new HashSet<GameObject>(doc.owned);
             var modules = new HashSet<GameObject>(doc.architecture ?? new List<GameObject>());
-            // Only explicitly recorded far roofs and SDK chair trees are ours.
+            // Accept only tracked roof, station and opening child trees.
             var far=new HashSet<Transform>();
             var seats=FurnitureStations.Owned(doc);
+            seats.UnionWith(OpeningBuilder.Owned(doc));
             if(doc.roofDistant!=null)
             for(int i=0;i<doc.roofDistant.Count;i++)
             {
@@ -143,6 +144,7 @@ namespace NaRoom
             internal static Reuse Match(NaRoomDocument doc,Layout next,bool boxEdit,bool refit)
             {
                 var old=doc.plan;
+                if(old.fixtures.Any(f=>f.Operable) || next.fixtures.Any(f=>f.Operable))return null;
                 if(!doc.output || old==next && !refit || old.hasUpper!=next.hasUpper ||
                     !old.rooms.SequenceEqual(next.rooms) || !old.Floors.SequenceEqual(next.Floors) ||
                     !old.walls.SequenceEqual(next.walls) || !old.corners.SequenceEqual(next.corners) ||
@@ -245,6 +247,7 @@ namespace NaRoom
             var pieces = new List<GameObject>();
             var ceilings = new List<GameObject>();
             var architecture = new List<GameObject>();
+            var actions=new List<Component>();
             var built = new List<Mesh>();
             var colliders = new List<MeshCollider>();
             var groups = new List<LODGroup>();
@@ -256,7 +259,7 @@ namespace NaRoom
             try
             {
                 root.SetActive(false);
-                root.transform.position=doc.Offset;
+                root.transform.SetPositionAndRotation(doc.Offset,doc.Turn);
                 if(doc.level>0) root.name+=" · "+(doc.level+1)+"F";
                 foreach (var b in blocks)
                 {
@@ -312,7 +315,7 @@ namespace NaRoom
                 {
                     if(reuse!=null && reuse.FixtureObject(f,out var kept))
                     {pieces.Add(kept);architecture.Add(kept);continue;}
-                    var shape=FixtureMesh.Build(next,f,above:above);
+                    var shape=f.Operable?FixtureMesh.OperableFrame(next,f,false):FixtureMesh.Build(next,f,above:above);
                     if(shape.Empty) { architecture.Add(null); continue; }
                     var go=new GameObject("NaRoom "+f.kind+" "+f.id);
                     go.transform.SetParent(root.transform,false);
@@ -339,7 +342,12 @@ namespace NaRoom
                     if(shape.Solid)
                     {
                         Mesh collision=mesh;
-                        if(shape.ramp!=null)
+                        if(f.Operable)
+                        {
+                            collision=FixtureMesh.OperableFrame(next,f,true).Bake(go.name+" Body");
+                            built.Add(collision);
+                        }
+                        else if(shape.ramp!=null)
                         {
                             collision=shape.ramp.Bake(go.name+" Walk");
                             built.Add(collision);
@@ -360,6 +368,7 @@ namespace NaRoom
                         collider.sharedMesh=collision;
                         colliders.Add(collider);
                     }
+                    if(f.Operable)OpeningBuilder.Attach(go,next.PortalAt(f.anchor),f,colors,built,actions);
                     pieces.Add(go);
                     architecture.Add(go);
                 }
@@ -387,6 +396,7 @@ namespace NaRoom
                 doc.roofGroups=groups;
                 doc.roofDistant=distant;
                 doc.architecture=architecture;
+                doc.openingParts=actions;
                 doc.plan = next;
                 doc.output = root;
                 doc.owned = pieces;

@@ -339,7 +339,7 @@ namespace NaRoom
             {
                 var c=FurnitureCard.Get(f.model);
                 for(int i=0;i<c.materials.Length;i++)
-                    Graphics.DrawMesh(c.mesh,Matrix4x4.Translate(StoreyOffset)*FurnitureCard.Matrix(f),c.materials[i],0,view.camera,i);
+                    Graphics.DrawMesh(c.mesh,SheetMatrix*FurnitureCard.Matrix(f),c.materials[i],0,view.camera,i);
             }
             if(!mute) return;
             int first=target.owned.Count-target.plan.decor.Count;

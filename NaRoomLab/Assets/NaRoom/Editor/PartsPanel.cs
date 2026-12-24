@@ -102,6 +102,7 @@ namespace NaRoom
             var preset=Fixture.Make(f.kind,index);
             if(f.kind==FixtureKind.Window){f.count=preset.count;f.rows=preset.rows;}
             if(f.kind==FixtureKind.Roof && (f.style==0 || index==0))f.height=preset.height;
+            if(f.kind==FixtureKind.Door && index==0)f.interactive=false;
             f.style=index;
             return f;
         }

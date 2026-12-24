@@ -77,6 +77,7 @@ namespace NaRoom
             {
                 var go=new GameObject("NaRoom · 户型图纸 · "+(doc.level+2)+"F"){tag="EditorOnly"};
                 var upper=go.AddComponent<NaRoomDocument>();
+                upper.siteOrigin=doc.siteOrigin;upper.siteYaw=doc.siteYaw;upper.siteName=doc.siteName;
                 upper.level=doc.level+1;upper.below=doc;upper.plaster=doc.plaster;upper.plinth=doc.plinth;
                 Undo.RegisterCreatedObjectUndo(go,"复制楼层");
                 Undo.RegisterCompleteObjectUndo(doc,"连接楼层");
@@ -97,12 +98,18 @@ namespace NaRoom
         Ray SheetRay(Vector2 point)
         {
             var ray=HandleUtility.GUIPointToWorldRay(point);
-            ray.origin-=StoreyOffset;
+            ray.origin=SiteLocal(ray.origin);ray.direction=SheetDir(ray.direction);
             return ray;
         }
         Bounds LocalBounds(Renderer r)
         {
-            var b=r.bounds;b.center-=StoreyOffset;return b;
+            var b=r.localBounds;
+            var m=SheetMatrix.inverse*r.localToWorldMatrix;
+            var a=m.MultiplyVector(Vector3.right*b.extents.x);
+            var c=m.MultiplyVector(Vector3.up*b.extents.y);
+            var d=m.MultiplyVector(Vector3.forward*b.extents.z);
+            Vector3 Abs(Vector3 v)=>new Vector3(Mathf.Abs(v.x),Mathf.Abs(v.y),Mathf.Abs(v.z));
+            return new Bounds(m.MultiplyPoint3x4(b.center),2*(Abs(a)+Abs(c)+Abs(d)));
         }
         IEnumerable<NaRoomDocument> Levels()
         {
@@ -147,12 +154,12 @@ namespace NaRoom
                     SetVisibility(layer.output,hidden,true);
                 if(!hidden && layer!=target) SetCeilings(layer,false);
             }
-            if(!restore) {SetCeilings(target,cutaway);ShowRoofs();}
+            if(!restore) {SetCeilings(target,HideCeiling);ShowRoofs();}
         }
         internal void SwitchLevel(NaRoomDocument doc,bool top=true)
         {
             if(hideRoof) {hideRoof=false;ShowRoofs();}
-            ShowLevels(true);
+            ShowLevels(true);if(target)SetCeilings(target,false);
             SceneBuilder.SelectLevel(doc);
             hideRoof=isolate && doc.plan.fixtures.Any(f=>f.kind==FixtureKind.Roof);
             Refresh();ChangeMode(Mode.Smart);Frame(top);

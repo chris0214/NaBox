@@ -245,13 +245,13 @@ namespace NaRoom
                 // its own background, regardless of the viewing angle.
                 if(studio && top)
                 {
-                    var p=view.pivot-StoreyOffset;
+                    var p=SiteLocal(view.pivot);
                     int d=Mathf.CeilToInt(view.size*4000+1000);
                     Sheet((int)(1000*p.x)-d,(int)(1000*p.z)-d,(int)(1000*p.x)+d,(int)(1000*p.z)+d,StudioUI.Canvas);
                 }
                 if(studio && !top && (modelGrid || DrawingOnGround) && (isolate || !target.below))
                 {
-                    using(var scope=new Handles.DrawingScope(Matrix4x4.Translate(StoreyOffset-Vector3.up*.11f)))DrawGrid(view);
+                    using(var scope=new Handles.DrawingScope(SheetMatrix*Matrix4x4.Translate(-Vector3.up*.11f)))DrawGrid(view);
                 }
                 else if(top || !studio && DrawingOnGround)DrawGrid(view);
                 Handles.zTest=CompareFunction.Always;

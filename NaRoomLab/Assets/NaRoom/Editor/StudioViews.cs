@@ -57,7 +57,7 @@ namespace NaRoom
         void EditingView(SceneView view,bool top)
         {
             if(!view || dragging || lifting)return;
-            bool fromHouse=!isolate;
+            bool fromHouse=!isolate || PaintingCeiling && ceilingVisible;
             isolate=true;cutaway=true;
             bool roofTool=mode==Mode.Parts && (partID!=0 || partTool>=0) && draft.kind==FixtureKind.Roof;
             if(!top && roofTool){ChangeMode(Mode.Smart);roofTool=false;}
@@ -125,11 +125,11 @@ namespace NaRoom
         void UpdateSection(SceneView view)
         {
             openSides.Clear();openCorners.Clear();openFrames.Clear();
-            sectionActive=studio && sectionView && !roam && mode!=Mode.Select && target && !Top(view)
+            sectionActive=!(PaintingCeiling && ceilingVisible) && studio && sectionView && !roam && mode!=Mode.Select && target && !Top(view)
                 && !EditorApplication.isPlayingOrWillChangePlaymode;
             if(!sectionActive)return;
             var plan=target.plan;
-            var look=view.rotation*Vector3.forward;
+            var look=SheetDir(view.rotation*Vector3.forward);
             keepCorners.Clear();
             foreach(var w in plan.walls)
             {

@@ -31,6 +31,7 @@ namespace NaRoom
             if(mode==Mode.Divide)return "点墙分成两段，或沿墙拖选一段。松手后直接拉墙。";
             if(mode==Mode.Void) return "在下层拖框划出挑空  ·  同时打开上层地板  ·  Esc 退出";
             if(mode==Mode.Furniture) return FurnitureAdvice();
+            if(PaintingCeiling)return top?"点房间铺天花板  ·  右侧可查看效果":"抬头点天花板，或点地面选整间房";
             if(mode==Mode.Finish) return finishPart==2?"在三维点墙的这一面  ·  Tab 换视角  ·  Esc 返回":
                 "点房间地面"+(eraseCoat?"恢复":"铺设")+Coats[finishPart]+"  ·  Tab 换视角  ·  Esc 返回";
             if(mode==Mode.Batch) return dragging && !marquee?$"{(cloning?"复制":"移动")}  {x} / {z} mm  ·  {guide}  ·  Shift 暂停对齐":
@@ -120,6 +121,7 @@ namespace NaRoom
                 return;
             }
             if(sceneId!=UnityEngine.SceneManagement.SceneManager.GetActiveScene().handle || !target && SceneBuilder.Active()) Refresh();
+            if(positioning){PlacementPanel();return;}
             if(studio && (projectPicker || !target)){ProjectPanel();return;}
             if(studio && target){StudioInspector();return;}
             scroll=EditorGUILayout.BeginScrollView(scroll);
@@ -128,7 +130,13 @@ namespace NaRoom
             EditorGUI.DrawRect(new Rect(header.x,header.y,4,header.height),Accent);
             DrawText(new Rect(header.x+14,header.y+8,180,28),"NaRoom    /    空间设计",Caption);
             GUILayout.BeginVertical(EditorStyles.inspectorDefaultMargins);
-            if(!studio && GUILayout.Button("打开设计工作台",GUILayout.Height(28))) SwitchPanel(true);
+            if(!studio)
+            {
+                GUILayout.BeginHorizontal();
+                if(GUILayout.Button("‹ 返回设计工作台",GUILayout.Height(32))) SwitchPanel(true);
+                if(GUILayout.Button("退出设计",GUILayout.Height(32),GUILayout.Width(76))) ExitDesign();
+                GUILayout.EndHorizontal();
+            }
             GUILayout.Space(8);
             if(!target)
             {
@@ -240,8 +248,8 @@ namespace NaRoom
             if(target.plan.rooms.Count==0) { error="先围出一间房，再进入漫游。"; Repaint(); return; }
             ChangeMode(Mode.Smart);
             var r=SpawnPoint(target);
-            eye=StoreyOffset+Pos((r.x0+r.x1)/2,(r.z0+r.z1)/2)+Vector3.up*1.62f;
-            yaw=90; pitch=0;
+            eye=SiteWorld(Pos((r.x0+r.x1)/2,(r.z0+r.z1)/2))+Vector3.up*1.62f;
+            yaw=90+target.siteYaw; pitch=0;
             eyeView=view; roam=true; looking=false;
             cutaway=false; SetCeilings(target,false);
             view.in2DMode=false; view.orthographic=false;

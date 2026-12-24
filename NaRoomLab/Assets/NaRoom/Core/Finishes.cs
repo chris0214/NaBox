@@ -9,7 +9,7 @@ namespace NaRoom
     [Serializable]
     public struct Finish
     {
-        public int room,wall,side,repeat,drop;
+        public int room,wall,side,repeat,drop,angle;
         public Part part;
         public string material;
         public bool SameTarget(Finish other)=>other.part==part && other.room==room &&

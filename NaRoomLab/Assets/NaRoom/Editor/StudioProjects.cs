@@ -64,9 +64,14 @@ namespace NaRoom
             U.Fill(new Rect(0,0,position.width,position.height),U.Navy);
             projectScroll=EditorGUILayout.BeginScrollView(projectScroll);
             GUILayout.BeginHorizontal();GUILayout.Space(12);GUILayout.BeginVertical();
-            GUILayout.Space(10);U.Title("NaRoom   /   我的设计");
+            GUILayout.Space(10);
+            if(U.Action("退出设计，返回 Unity"))ExitDesign();
+            U.Title("NaRoom   /   我的设计");
             if(target && U.Action("‹  继续编辑当前户型"))projectPicker=false;
-            if(U.Action("新建空白户型",true,38)) QueueScene("");
+            if(target && U.Action("在当前场景另建一栋",true,38))
+                EditorApplication.delayCall+=()=>{if(this)PlaceTemplate(null,"新建筑");};
+            if(target)U.Note("先放一个 4 × 4 米房间，再拖墙调整。");
+            if(U.Action("新建空白场景",!target,38)) QueueScene("");
             if(U.Action("打开已保存的设计…"))
             {
                 string file=EditorUtility.OpenFilePanel("打开当前工程里的设计",Application.dataPath,"unity");
@@ -80,9 +85,14 @@ namespace NaRoom
             }
             U.Line();U.Title("从住宅样板开始");
             U.Note("第一次建议选现代公寓。");
-            U.Note("点「存副本」保留原样板。");
+            U.Note("放入会保留当前场景。打开样板会切换场景。");
             foreach(var item in Homes)
-                if(U.Action(item.label,false,36))QueueScene(SamplePath(item.scene));
+                {
+                U.Title(item.label);
+                int use=U.Options(new[]{"放入当前场景","打开样板"},-1,2);
+                if(use==0)EditorApplication.delayCall+=()=>{if(this)PlaceTemplate(SamplePath(item.scene),item.label.Split(' ')[0]);};
+                if(use==1)QueueScene(SamplePath(item.scene));
+            }
             if(!target)
             {
                 U.Line();

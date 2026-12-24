@@ -42,16 +42,22 @@ namespace NaRoom
         {
             if(!v || dragging || lifting || overhead==Top(v))return;
             UnlockPlan();
+            if(overhead && PaintingCeiling && (v.rotation*Vector3.forward).y>0)
+            {
+                ceilingVisible=false;
+                Frame(true);
+                return;
+            }
             if(overhead && (v.rotation*Vector3.forward).y>-.997f)
             {
-                lastTilt=v.rotation;
+                lastTilt=Quaternion.Inverse(target.Turn)*v.rotation;
                 tiltedOrtho=v.orthographic;
             }
             hover=default;cutHover=wall=0;alignX=alignZ=null;
             if(!stagingPart && partID==0){ghost=null;partEdit=null;}
             if(brush && !swapCard)cursor=null;
             v.in2DMode=false;
-            v.LookAt(v.pivot,overhead?Quaternion.Euler(90,0,0):lastTilt,v.size,overhead || tiltedOrtho,instant);
+            v.LookAt(v.pivot,target.Turn*(overhead?Quaternion.Euler(90,0,0):lastTilt),v.size,overhead || tiltedOrtho,instant);
             v.Repaint();Repaint();
         }
 
@@ -126,7 +132,7 @@ namespace NaRoom
                 }
                 if(go)foreach(var renderer in go.GetComponentsInChildren<Renderer>())Hide(renderer);
                 if(item.mesh)for(int j=0;j<item.materials.Length;j++)
-                    Graphics.DrawMesh(item.mesh,Matrix4x4.Translate(doc.Offset),item.materials[j],0,v.camera,j);
+                    Graphics.DrawMesh(item.mesh,doc.Pose,item.materials[j],0,v.camera,j);
             }
             // Keep neighbouring slopes in the preview, including the strip of
             // roof newly exposed by dragging an upper wall in exterior view.
@@ -159,7 +165,7 @@ namespace NaRoom
                     {
                         var dir=port.vertical?Vector3.right:Vector3.forward;
                         Hide(go.GetComponent<Renderer>());
-                        Draw(go,Matrix4x4.Translate(dir*((next.line-port.line)*.001f))*go.transform.localToWorldMatrix);
+                        Draw(go,Matrix4x4.Translate(SiteDir(dir)*((next.line-port.line)*.001f))*go.transform.localToWorldMatrix);
                         continue;
                     }
                 }
@@ -195,7 +201,7 @@ namespace NaRoom
                     else go=b.kind==Part.Joint?jointTemplate:wallTemplate;
                 }
                 var bounds=BoundsOf(b);
-                var matrix=Matrix4x4.TRS(StoreyOffset+bounds.center,Quaternion.Euler(0,b.yaw,0),bounds.size);
+                var matrix=SheetMatrix*Matrix4x4.TRS(bounds.center,Quaternion.Euler(0,b.yaw,0),bounds.size);
                 if(go && (b.Shaped || origin.HasShapes) && (b.kind==Part.Wall || b.kind==Part.Floor))
                 {
                     var material=go.GetComponent<MeshRenderer>().sharedMaterial;
@@ -276,7 +282,7 @@ namespace NaRoom
                 Handles.color=hot?Warm:Active;
                 if(!top)Handles.DrawAAPolyLine(hot?4:2,foot,pt);
                 float radius=HandleUtility.GetHandleSize(pt)*(hot?.085f:.057f);
-                Vector3 normal=SceneView.currentDrawingSceneView.camera.transform.forward;
+                Vector3 normal=SheetDir(SceneView.currentDrawingSceneView.camera.transform.forward);
                 Handles.DrawSolidDisc(pt,normal,radius);Handles.color=Color.white;
                 Handles.DrawSolidDisc(pt,normal,radius*.52f);
             }

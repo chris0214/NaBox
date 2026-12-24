@@ -74,10 +74,10 @@ namespace NaRoom
             var cam=render.camera;cam.orthographic=false;cam.fieldOfView=61;
             var r=target.plan.Interior(room);
             float width=.001f*(r.x1-r.x0),depth=.001f*(r.z1-r.z0);
-            var center=StoreyOffset+Pos((r.x0+r.x1)/2,(r.z0+r.z1)/2);
+            var center=SiteWorld(Pos((r.x0+r.x1)/2,(r.z0+r.z1)/2));
             var along=depth<width*.55f?Vector3.right:Vector3.forward;
             float far=along==Vector3.right?width:depth;
-            cam.transform.position=center-along*(far*.44f)+Vector3.up*1.54f;
+            cam.transform.position=center-SiteDir(along)*(far*.44f)+Vector3.up*1.54f;
             cam.transform.LookAt(center+Vector3.up*.99f);
             foreach(var obj in target.owned.Concat(target.architecture).Distinct())
             {

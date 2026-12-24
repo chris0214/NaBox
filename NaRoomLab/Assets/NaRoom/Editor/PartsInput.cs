@@ -114,7 +114,7 @@ namespace NaRoom
                     }
                 }
                 var collider=go.GetComponent<MeshCollider>();
-                if(collider && collider.Raycast(new Ray(ray.origin+StoreyOffset,ray.direction),out RaycastHit hit,nearest))
+                if(collider && collider.Raycast(SiteRay(ray),out RaycastHit hit,nearest))
                 {
                     if(top && f.kind==FixtureKind.Roof) {roof=f.id;continue;}
                     nearest=hit.distance;id=f.id;y=hit.point.y-StoreyOffset.y;

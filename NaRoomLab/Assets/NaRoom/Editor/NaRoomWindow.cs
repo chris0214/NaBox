@@ -64,7 +64,9 @@ namespace NaRoom
             }
             if (state != PlayModeStateChange.EnteredPlayMode || !SessionState.GetBool(WalkKey,false)) return;
             SessionState.EraseBool(WalkKey);
-            var doc = SceneBuilder.Active();
+            var buildings=SceneBuilder.Buildings();
+            int index=SessionState.GetInt(WalkKey+".building",0);
+            var doc = index>=0 && index<buildings.Length?buildings[index]:SceneBuilder.Active();
             int level=SessionState.GetInt(WalkKey+".level",0);
             SessionState.EraseInt(WalkKey+".level");
             while(doc && doc.level>level && doc.below && doc.below.level<doc.level) doc=doc.below;
@@ -72,8 +74,8 @@ namespace NaRoom
             if (doc && doc.plan.rooms.Count > 0)
                 {
                 var actor=new GameObject("NaRoom · 临时试走").AddComponent<NaRoomWalker>();
-                actor.Setup(doc.plan,SpawnPoint(doc));
-                actor.transform.position+=doc.Offset;
+                actor.Setup(doc.plan,SpawnPoint(doc),doc.siteYaw);
+                actor.transform.position=doc.Pose.MultiplyPoint3x4(actor.transform.position);
             }
         }
 
@@ -92,7 +94,7 @@ namespace NaRoom
                 {
                     int px=r.x0+(r.x1-r.x0)*sx/10,pz=r.z0+(r.z1-r.z0)*sz/10;
                     if(Math.Min(Math.Min(px-r.x0,r.x1-px),Math.Min(pz-r.z0,r.z1-pz))<340) continue;
-                    var at=doc.Offset+Pos(px,pz);
+                    var at=doc.Pose.MultiplyPoint3x4(Pos(px,pz));
                     if(!Physics.CheckCapsule(at+Vector3.up*.32f,at+Vector3.up*1.5f,.265f,~0,QueryTriggerInteraction.Ignore))
                         return new Room{id=r.id,x0=px-280,x1=px+280,z0=pz-280,z1=pz+280};
                 }
@@ -104,6 +106,7 @@ namespace NaRoom
         {
             Cancel();
             SetCeilings(target,false);
+            SessionState.SetInt(WalkKey+".building",Array.IndexOf(SceneBuilder.Buildings(),Levels().First()));
             SessionState.SetInt(WalkKey+".level",target.level);
             SessionState.SetBool(WalkKey,true);
             EditorApplication.isPlaying=true;
@@ -122,6 +125,7 @@ namespace NaRoom
         void OnDisable()
         {
             UnlockPlan();
+            FinishPreviewCamera(previewCamera);
             ForgetPictures();
             EditorApplication.update -= Tick;
             SceneView.duringSceneGui -= SceneGUI;
@@ -170,6 +174,7 @@ namespace NaRoom
 
         void Refresh()
         {
+            if(target!=SceneBuilder.Active()){coatRoom=0;ceilingVisible=false;}
             Cancel();
             solidId = selected = focusedRoom = 0;
             error = hint = null;
@@ -223,6 +228,7 @@ namespace NaRoom
             if(roam) Frame(false);
             if(m!=Mode.Room)circleRoom=false;
             Cancel(); error = hint = null; selected = solidId = 0; mode = m;
+            if(ceilingVisible && !PaintingCeiling && target){ceilingVisible=false;SetCeilings(target,cutaway);}
             if(studio){advanced=false;scroll=Vector2.zero;}
             SceneView.RepaintAll(); Repaint();
         }
@@ -285,7 +291,7 @@ namespace NaRoom
             }
             if(target && target.plan.decor.Count>0 && blocks.Length==0)
                 bounds=FurnitureCard.BoundsOf(target.plan.decor);
-            bounds.center+=StoreyOffset;
+            bounds.center=SiteWorld(bounds.center);
             view.in2DMode = false;
             view.orthographic = top;
             float size=Mathf.Max(3,bounds.extents.magnitude*1.28f);
@@ -300,7 +306,7 @@ namespace NaRoom
                     bool narrow=view.position.width<=700;
                     size*=narrow?1.19f:.98f;
                     if(view.position.height<435)size*=1.14f;
-                    if(narrow) bounds.center-=Vector3.right*(bounds.extents.x*.21f);
+                    if(narrow) bounds.center-=SiteDir(Vector3.right)*(bounds.extents.x*.21f);
                 }
             }
             if(studio && !top && bounds.size.x>bounds.size.z*1.8f && view.camera.aspect>1.24f)size*=.78f;
@@ -309,9 +315,9 @@ namespace NaRoom
             if(roofView)
             {
                 bool wide=bounds.size.x>bounds.size.z*1.8f;
-                view.LookAtDirect(bounds.center,Quaternion.Euler(wide?36:19,wide?-12:-23,0),size*(wide?.75f:.72f));
+                view.LookAtDirect(bounds.center,target.Turn*Quaternion.Euler(wide?36:19,wide?-12:-23,0),size*(wide?.75f:.72f));
             }
-            else view.LookAtDirect(bounds.center,Quaternion.Euler(top?90:44,top?0:-32,0),size);
+            else view.LookAtDirect(bounds.center,(target?target.Turn:Quaternion.identity)*Quaternion.Euler(top?90:44,top?0:-32,0),size);
             cutaway = true;
             if (target) SetCeilings(target,true);
             view.Repaint(); Repaint();

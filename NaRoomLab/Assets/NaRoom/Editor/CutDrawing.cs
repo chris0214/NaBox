@@ -42,8 +42,8 @@ namespace NaRoom
                 bool side=c.positive;
                 if(c.depth==0)
                 {
-                    var dir=view.camera.orthographic?view.camera.transform.forward:
-                        BoundsOf(host).center+StoreyOffset-view.camera.transform.position;
+                    var dir=view.camera.orthographic?SheetDir(view.camera.transform.forward):
+                        BoundsOf(host).center-SiteLocal(view.camera.transform.position);
                     side=dir[c.axis]<0;
                 }
                 if(chosen && !active) cutSide=side;

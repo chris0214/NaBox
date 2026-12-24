@@ -10,7 +10,7 @@ namespace NaRoom
         Camera eye;
         float yaw, pitch;
 
-        public void Setup(Layout plan, Room room)
+        public void Setup(Layout plan, Room room,float heading=0)
         {
             transform.position = new Vector3((room.x0+room.x1)*0.0005f,0.02f,(room.z0+room.z1)*0.0005f);
             body = gameObject.AddComponent<CharacterController>();
@@ -28,6 +28,7 @@ namespace NaRoom
                 yaw = Mathf.Atan2(aim.x,aim.z)*Mathf.Rad2Deg;
                 break;
             }
+            yaw+=heading;
             var view = new GameObject("NaRoom · 视点");
             view.transform.SetParent(transform,false);
             view.transform.localPosition = Vector3.up*1.62f;
@@ -46,6 +47,14 @@ namespace NaRoom
         {
             if (!body || !eye) return;
             if (Input.GetKeyDown(KeyCode.Escape)) UnityEditor.EditorApplication.isPlaying = false;
+            #if !UDONSHARP
+            if(Input.GetKeyDown(KeyCode.E) && Physics.Raycast(eye.transform.position,eye.transform.forward,
+                out var hit,2.5f,Physics.DefaultRaycastLayers,QueryTriggerInteraction.Collide))
+            {
+                var opening=hit.collider.GetComponentInParent<NaBoxOpening>();
+                if(opening)opening.Interact();
+            }
+#endif
             if (Input.GetMouseButton(1))
             {
                 yaw += Input.GetAxisRaw("Mouse X")*2.3f;
@@ -66,7 +75,11 @@ namespace NaRoom
 
         void OnGUI()
         {
-            GUI.Box(new Rect(12,12,358,29),"NaRoom    ·    WASD 移动    /    按住右键环视    /    Esc 退出");
+            GUI.Box(new Rect(12,12,440,29),"NaRoom   ·   WASD 移动   /   右键环视   /   Esc 退出"
+#if !UDONSHARP
+                +"   /   E 开关门窗"
+#endif
+            );
         }
     }
 }

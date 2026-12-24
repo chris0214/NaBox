@@ -133,7 +133,7 @@ namespace NaRoom
             bool door=f.kind==FixtureKind.Door,rich=Rich && !physical;
             if(!door)
             {
-                bool arched=!f.plain && f.craft==Craft.Classical && f.style==0;
+                bool arched=!openingFrame && !f.plain && f.craft==Craft.Classical && f.style==0;
                 if(arched && wire==null)
                 {
                     StoneArch(p,w,h,depth,physical);
@@ -143,7 +143,7 @@ namespace NaRoom
                 else p.Rim(0,h/2,w,h,b,depth,FrameMat);
                 if(!physical && a.bottom>60)Stool(p,w*.5f+1.4f*b,depth,FrameMat);
                 if(rich) Casing(p,w,h,b,depth,false);
-                WindowLights(p,w-2*b,h-2*b,b,rich);
+                if(!openingFrame)WindowLights(p,w-2*b,h-2*b,b,rich);
                 return;
             }
 
@@ -156,7 +156,7 @@ namespace NaRoom
                 p.Block(0,h+(b-lip)/2,w+2*b,b+lip,depth,FrameMat);
             }
             if(rich) Casing(p,w,h,b,depth,true);
-            if(f.style==0) return;
+            if(f.style==0 || openingFrame) return;
             float span=w/f.style;
             for(int i=0;i<f.style;i++)
             {

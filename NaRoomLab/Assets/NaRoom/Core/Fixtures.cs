@@ -19,6 +19,11 @@ namespace NaRoom
         public bool detail,reverse,plain;
         public Craft craft;
         public bool shut;
+        public bool interactive,sliding,localOnly;
+        public int swingDegrees,motionMs;
+        public bool Operable=>interactive && Frame && (kind==FixtureKind.Window || style>0);
+        public int Swing=>swingDegrees==0?90:Math.Max(15,Math.Min(110,swingDegrees));
+        public int DurationMs=>motionMs==0?550:Math.Max(150,Math.Min(2000,motionMs));
         // Zero keeps free roofs in old scenes. -1 follows the floor union, positive values follow a room.
         public int roofScope;
         public bool fixedRoofDetail,independent;
@@ -142,6 +147,7 @@ namespace NaRoom
             if(f.Frame)
             {
                 var hole=p.PortalAt(f.anchor);
+                if(f.Operable && hole.path.bow!=0)throw new LayoutError("弧墙只能装固定门窗，请先关闭交互。");
                 if(hole.right-hole.left<200 || hole.top-hole.bottom<200)
                     throw new LayoutError("洞口太小，请先将宽高扩大到 20 厘米以上。");
                 var cut=p.cuts.Find(c=>c.id==f.anchor);

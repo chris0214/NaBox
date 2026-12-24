@@ -286,7 +286,7 @@ namespace NaRoom
                     foreach(float x in new[]{-jamb/2,w+jamb/2}) Panel(x,h/2,z,jamb,h,.02f,Wood);
                     Panel(w/2,h+jamb/2,z,w+2*jamb,jamb,.02f,Wood);
                 }
-                if(f.style==0) return;
+                if(f.style==0 || openingFrame) return;
                 float leaf=f.style==2?w/2:w;
                 for(int i=0;i<(f.style==2?2:1);i++)
                 {
@@ -310,6 +310,7 @@ namespace NaRoom
             var frame=new Panel(this,origin+across*w*.5f,across,normal);
             if(Rich)Moulding(frame,w,h,jamb,depth,false,Dark,Black);
             else frame.Rim(0,h/2,w,h,jamb,depth,Dark);
+            if(openingFrame)return;
             float innerW=w-2*jamb,innerH=h-2*jamb;
             float bar=Mathf.Min(.034f,innerW/f.count*.22f,innerH/f.rows*.22f);
             bool pair=Rich && f.count==2 && f.style==1 && innerW>.54f && innerH>.47f;

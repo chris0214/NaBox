@@ -31,7 +31,7 @@ namespace NaRoom
         float StartAngle=>Mathf.Round(Heading(draft)*1000f)/1000f;
         static bool CanFlip(Fixture f)=>f.kind==FixtureKind.Roof && f.style!=0 && f.style!=4 ||
             (f.kind==FixtureKind.Stairs || f.kind==FixtureKind.Door) && f.style!=0;
-        static bool HasShutter(Fixture f)=>f.Dressed && f.kind==FixtureKind.Door && f.style!=0;
+        static bool HasShutter(Fixture f)=>!f.Operable && f.Dressed && f.kind==FixtureKind.Door && f.style!=0;
         static bool HasDetail(Fixture f)=>f.Dressed || f.kind!=FixtureKind.Skirt;
         static bool Detailed(Fixture f)=>!f.plain && (f.detail || f.kind!=FixtureKind.Column && f.kind!=FixtureKind.Stairs);
         static Fixture ToggleDetail(Fixture f)

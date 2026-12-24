@@ -11,6 +11,8 @@ namespace NaRoom
         public string key,title,source;
         [HideInInspector] public string modelRecipe;
         public int style,kind,triangles;
+        public int seatCount;
+        public float seatHeight;
         public Mesh mesh;
         public Material[] materials;
         public Texture2D picture;

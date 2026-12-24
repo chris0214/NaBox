@@ -36,6 +36,11 @@ namespace NaRoom
         {
             EditorApplication.delayCall+=Designs;
         }
+        void ExitDesign()
+        {
+            EndPlacement();Cancel();UnlockPlan();
+            EditorApplication.delayCall+=()=>{if(this)Close();};
+        }
         void SwitchPanel(bool workbench)
         {
             if(dragging || lifting || chain || mode==Mode.Divide)ChangeMode(Mode.Smart);
@@ -65,7 +70,8 @@ namespace NaRoom
             Add("楼板挑空",()=>{StudioMode(Mode.Void);TurnView(v,true);});
             Add("漫游",()=>ToggleRoam(v));
             Add("交还 Unity 选择",()=>StudioMode(Mode.Select));
-            Add("经典面板",()=>SwitchPanel(false));
+            Add("高级 / 经典面板",()=>SwitchPanel(false));
+            Add("退出设计",ExitDesign);
             menu.ShowAsContext();
         }
         void FloorsMenu(SceneView view)
@@ -169,7 +175,7 @@ namespace NaRoom
         void CenterRoom(SceneView v,Room r)
         {
             focusedRoom=r.id;
-            var center=Pos((r.x0+r.x1)/2,(r.z0+r.z1)/2)+StoreyOffset;
+            var center=SiteWorld(Pos((r.x0+r.x1)/2,(r.z0+r.z1)/2));
             float size=.0008f*Mathf.Max(r.x1-r.x0,r.z1-r.z0);
             v.LookAtDirect(center+(Top(v)?Vector3.zero:Vector3.up),v.rotation,Mathf.Max(1,size));
             v.Repaint();
@@ -212,8 +218,9 @@ namespace NaRoom
                 float x0=40, right=w-8;
                 float roomPad=(h<492||minimizedRooms)?0:64;
                 float edge=w-116;
+                float exitWidth=wide?76:44;
                 bool shortRow=w<585;
-                float brand=wide?101:0,unit=Mathf.Min(111,(edge-x0-brand-(wide?221:shortRow?78:148))/3);
+                float brand=wide?101:0,unit=Mathf.Min(111,(edge-x0-brand-(wide?221:shortRow?78:148)-exitWidth)/3);
                 Box(new Rect(x0,5,edge-x0,42));
                 if(wide)Tab(new Rect(x0,5,brand,42),"设计 ▾",projectPicker,()=>projectPicker=!projectPicker);
                 float start=x0+brand;
@@ -226,6 +233,8 @@ namespace NaRoom
                 }
                 Page(0,"搭房子",()=>StudioMode(Mode.Smart));Page(1,"换材质",()=>StudioMode(Mode.Finish));
                 Page(2,"摆家具",()=>StudioMode(Mode.Furniture));
+                Tab(new Rect(edge-exitWidth,8,exitWidth-1,36),wide?"退出设计":"退出",false,ExitDesign);
+                edge-=exitWidth;
                 float t=wide?54:37;
                 if(!shortRow)
                 {
@@ -308,7 +317,7 @@ namespace NaRoom
                     string msg=error??(swapCard || stagingPart?"预览中   ·   在侧栏确认，Esc 取消":Advice(top));
                     if(!target.above && (!target.below?AddStoreyButton:new Rect(left+116,57,w>=895?65:0,32)).Contains(mouse) && !dragging && error==null)
                         msg="保留室内门和窗，外门和家具留在本层。已连接的楼梯自动开洞。";
-                    if(error==null && hint!=null && hint.StartsWith("已保存 ") && !dragging)msg=hint;
+                    if(error==null && hint!=null && (mode==Mode.Finish || hint.StartsWith("已保存 ")) && !dragging)msg=hint;
                     if(error==null && dragging && origin!=null && preview!=null && gesture==Mode.Push && !pressed.Solid)
                     {
                         var change=from a in origin.rooms.OrderBy(r=>r.x0).ThenByDescending(r=>r.z1).Select((r,i)=>(r,i))

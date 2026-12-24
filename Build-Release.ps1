@@ -7,7 +7,7 @@ $source = Join-Path $PSScriptRoot 'NaRoomLab'
 $release = Join-Path $PSScriptRoot 'dist'
 $scratch = Join-Path $PSScriptRoot ('.checks\Export-' + [Guid]::NewGuid().ToString('N'))
 $assets = Join-Path $scratch 'Assets'
-$output = Join-Path $scratch 'NaRoom-0.1.0.unitypackage'
+$output = Join-Path $scratch 'NaBox-0.4.0.unitypackage'
 $log = Join-Path $scratch 'export.log'
 $sampleList = Get-Content -LiteralPath (Join-Path $PSScriptRoot 'Build\Samples.txt') -Encoding UTF8
 if ($sampleList.Count -ne 25) { throw 'Expected 25 sample names' }
@@ -32,7 +32,7 @@ if ($proc.ExitCode -ne 0 -or !(Test-Path -LiteralPath $output -PathType Leaf)) {
     throw "Unity export failed. Check $log"
 }
 New-Item -ItemType Directory -Force -Path $release | Out-Null
-$target = Join-Path $release 'NaRoom-0.1.0.unitypackage'
+$target = Join-Path $release 'NaBox-0.4.0.unitypackage'
 if (Test-Path -LiteralPath $target) { throw "Output already exists. The new package is at $output" }
 Copy-Item -LiteralPath $output -Destination $target
 Get-FileHash -LiteralPath $target -Algorithm SHA256

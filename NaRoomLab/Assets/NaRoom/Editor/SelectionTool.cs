@@ -249,7 +249,7 @@ namespace NaRoom
                 {
                     if(Top(view) && target.plan.solids.Any(b=>b.source==k && b.y1<0)) continue;
                     var pos=ItemBounds(k).center;
-                    if(view.camera.WorldToViewportPoint(pos+StoreyOffset).z>0 && rect.Contains(HandleUtility.WorldToGUIPoint(pos))) picked.Add(k);
+                    if(view.camera.WorldToViewportPoint(SiteWorld(pos)).z>0 && rect.Contains(HandleUtility.WorldToGUIPoint(pos))) picked.Add(k);
                 }
             }
             if(!marquee && (down-sweep).sqrMagnitude>=16 && new Plane(Vector3.up,Vector3.up*partY).Raycast(ray,out float at))
