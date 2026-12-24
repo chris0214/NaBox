@@ -1,0 +1,73 @@
+{
+  "referenceOnly": [
+    {
+      "title": "Interior Door",
+      "url": "https://grab3d.com/models/furniture/door/",
+      "license": "CC0-1.0",
+      "use": "压把、锁孔、合页和芯板层次的结构参考，未导入整件模型。"
+    },
+    {
+      "title": "Double Casement Window",
+      "url": "https://grab3d.com/models/furniture/window/",
+      "license": "CC0-1.0",
+      "use": "窗扇、执手、分格和窗台结构参考，未导入整件模型。"
+    }
+  ],
+  "material": {
+    "title": "Oak Veneer 01",
+    "url": "https://polyhaven.com/a/oak_veneer_01",
+    "license": "CC0-1.0",
+    "terms": "https://polyhaven.com/license",
+    "metadata": "https://api.polyhaven.com/files/oak_veneer_01",
+    "inputs": [
+      {
+        "channel": "Diffuse",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/oak_veneer_01/oak_veneer_01_diff_1k.jpg",
+        "sourceMD5": "39a99df4e328d62d74f3122722a64a95",
+        "sha256": "c14681f72f59f17bff568cae7a837641443b607b899f0c279cd64a5638f877a7",
+        "size": 641756
+      },
+      {
+        "channel": "nor_gl",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/oak_veneer_01/oak_veneer_01_nor_gl_1k.jpg",
+        "sourceMD5": "d05406f5fdaf51f0d7b115b35d9af1b7",
+        "sha256": "1297acf7b4476d5ccd83cc8b27be96aa6110f7a9c3a40be0bd767bf81b17db01",
+        "size": 484844
+      },
+      {
+        "channel": "Rough",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/oak_veneer_01/oak_veneer_01_rough_1k.jpg",
+        "sourceMD5": "a19b44176a078b9ae93314133848c9aa",
+        "sha256": "ca2af5649b628ef05f196793d68cdca874c12ceb6e9ae566976546d9dd5a2604",
+        "size": 865194
+      },
+      {
+        "channel": "AO",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/oak_veneer_01/oak_veneer_01_ao_1k.jpg",
+        "sourceMD5": "5b4c6d4315985713cc2270c8573da06c",
+        "sha256": "bfc4e2be0a6828b1a9ac241f806ec0bd86f88c3ec87fa3ea9fbc9eeecfe60aa8",
+        "size": 437549
+      }
+    ]
+  },
+  "outputs": [
+    {
+      "asset": "Assets/NaRoom/Palette/MillBrushed.png",
+      "sha256": "db270d7f2afe54e6e8cb07bfebe7b8769d056c54402642c8bd24e535b313c2a0",
+      "bytes": 63867,
+      "channels": "256 px, deterministic procedural metal texture, R metallic, A smoothness"
+    },
+    {
+      "asset": "Assets/NaRoom/Palette/MillOakNormal.png",
+      "sha256": "1e8f9ba5d26ce8ab9a4d9c85bf860526f91a058d0c99932d256cc74202fa5b8a",
+      "bytes": 1439205,
+      "channels": "1K OpenGL normal, Unity NormalMap"
+    },
+    {
+      "asset": "Assets/NaRoom/Palette/MillOakSatin.png",
+      "sha256": "265329c97401feab269bd9a5749b135ff1310feeef67c8d005f768c3a43f5b51",
+      "bytes": 423907,
+      "channels": "512 px, R nonmetal, G ambient occlusion, A varnished smoothness"
+    }
+  ]
+}

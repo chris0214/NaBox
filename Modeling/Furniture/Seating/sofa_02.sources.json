@@ -1,0 +1,35 @@
+{
+  "name": "Sofa 02",
+  "authors": {
+    "Kirill Sannikov": "All"
+  },
+  "source": "https://polyhaven.com/a/sofa_02",
+  "license": "CC0-1.0",
+  "files": [
+    {
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/2k/sofa_02/sofa_02_2k.gltf",
+      "md5": "d58bdde4cb00612fc070bc3e7caba265",
+      "size": 4183
+    },
+    {
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/sofa_02/sofa_02_arm_2k.jpg",
+      "md5": "4cdaf48033316b61832d220f1dcc48ef",
+      "size": 401876
+    },
+    {
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/sofa_02/sofa_02_nor_gl_2k.jpg",
+      "md5": "d22e982ab8dac6a54ab06839efb0bafa",
+      "size": 463146
+    },
+    {
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/sofa_02/sofa_02_diff_2k.jpg",
+      "md5": "37808357cc7d00fd62bda197cf89e6ae",
+      "size": 323319
+    },
+    {
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/sofa_02/sofa_02.bin",
+      "md5": "024d6f57a7c2ee7915430cd6e1c2651e",
+      "size": 74864
+    }
+  ]
+}

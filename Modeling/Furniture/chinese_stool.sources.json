@@ -1,0 +1,22 @@
+[
+  {
+    "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/chinese_stool/chinese_stool_1k.gltf",
+    "size": 2883,
+    "md5": "260547e2e492af393aedd6a6a460c3a1"
+  },
+  {
+    "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/chinese_stool/chinese_stool_diff_1k.jpg",
+    "size": 542758,
+    "md5": "10519c09d42b36c461540f3e727df211"
+  },
+  {
+    "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/chinese_stool/chinese_stool.bin",
+    "size": 40172,
+    "md5": "a2951579ea0f4421b754331fb748d6f2"
+  },
+  {
+    "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/chinese_stool/chinese_stool_nor_gl_1k.jpg",
+    "size": 629035,
+    "md5": "8b15a90085107867de316844cf03b3d7"
+  }
+]

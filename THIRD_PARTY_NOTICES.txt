@@ -1,0 +1,38 @@
+NaRoom 0.1.0  |  Third-party assets
+The MIT license covers NaRoom code and original project content. The external meshes and textures below retain CC0 1.0. These notices also apply to derived materials, furniture cards and embedded scene meshes. No provider endorses this tool.
+CC0 1.0 Universal  https://creativecommons.org/publicdomain/zero/1.0/
+MIT  https://opensource.org/license/mit
+
+Grab3D  |  architectural detail meshes and textures
+Selected pieces of the listed assets were extracted, rescaled and remapped.
+Baluster  |  https://grab3d.com/models/buildings/library-gallery-railing/
+Corinthian  |  https://grab3d.com/models/buildings/corinthian-column/
+Ionic  |  https://grab3d.com/models/buildings/ionic-column/
+Newel  |  https://grab3d.com/models/buildings/staircase/
+Shoji  |  https://grab3d.com/models/buildings/shoji-sliding-wall/
+Voussoirs  |  https://grab3d.com/models/buildings/tavern-window-arched/
+
+3DAssets.dev  |  https://3dassets.dev/license
+Onigawara, OniMask  |  ridge ornament split into two meshes  |  https://3dassets.dev/assets/feudal-japan-castle-town-ridge-ornament-onigawara-39f11cb3
+Tatami Tile  |  adjusted size and color  |  https://3dassets.dev/assets/feudal-japan-castle-town-tatami-tile-2ac85c2b
+
+Poly Haven  |  https://polyhaven.com/license
+Oak Veneer 01  |  wood color and surface maps  |  https://polyhaven.com/a/oak_veneer_01
+Roof Slates 03  |  slate texture  |  https://polyhaven.com/a/roof_slates_03
+Furniture  |  sizes, origins and polygon counts adapted, selected texture channels repacked
+Chinese Armchair  |  Kirill Sannikov  |  https://polyhaven.com/a/chinese_armchair
+Chinese Sofa  |  Kirill Sannikov  |  https://polyhaven.com/a/chinese_sofa
+Chinese Stool  |  Kirill Sannikov  |  https://polyhaven.com/a/chinese_stool
+Chinese Tea Table  |  Kirill Sannikov  |  https://polyhaven.com/a/chinese_tea_table
+Modern Arm Chair 01  |  Vibrant Nordic  |  https://polyhaven.com/a/modern_arm_chair_01
+Painted Wooden Bench  |  Kirill Sannikov  |  https://polyhaven.com/a/painted_wooden_bench
+Painted Wooden Cabinet 02  |  Kirill Sannikov  |  https://polyhaven.com/a/painted_wooden_cabinet_02
+Painted Wooden Shelves  |  Kirill Sannikov  |  https://polyhaven.com/a/painted_wooden_shelves
+Mid Century Lounge Chair  |  Kuutti Siitonen  |  https://polyhaven.com/a/mid_century_lounge_chair
+Painted Wooden Sofa  |  Kirill Sannikov  |  https://polyhaven.com/a/painted_wooden_sofa
+Sofa 01  |  Kirill Sannikov  |  https://polyhaven.com/a/Sofa_01
+Sofa 02  |  Kirill Sannikov  |  https://polyhaven.com/a/sofa_02
+Sofa 03  |  Fran Calvente  |  https://polyhaven.com/a/sofa_03
+
+Project-specific Knob, Crown, Corbel and TurnedPost meshes were produced with Sculta. Other original furniture was made with Blender. The applications and their source code are not distributed here. Unity, VRChat and the VRChat SDK are not bundled.
+Source manifests and input file checksums are in the Modeling folder of the source archive.

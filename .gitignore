@@ -1,0 +1,17 @@
+NaRoomLab/[Ll]ibrary/
+NaRoomLab/[Tt]emp/
+NaRoomLab/[Oo]bj/
+NaRoomLab/[Uu]ser[Ss]ettings/
+NaRoomLab/[Ll]ogs/
+NaRoomLab/.vs/
+NaRoomLab/*.csproj
+NaRoomLab/*.sln*
+.checks/
+dist/
+NaRoomLab/Builds/
+NaRoomLab/MemoryCaptures/
+NaRoomLab/Recordings/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

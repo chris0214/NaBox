@@ -1,0 +1,58 @@
+[
+  {
+    "asset": "ionic-column",
+    "author": "Grab3D",
+    "license": "CC0-1.0",
+    "source": "https://grab3d.com/models/buildings/ionic-column/",
+    "download": "https://grab3d.com/dl/ionic-column/ionic-column.glb",
+    "sha256": "6c521a6f618373d2aa8907fb4c39225ffbde396802781d6714891280f674b903"
+  },
+  {
+    "asset": "corinthian-column",
+    "author": "Grab3D",
+    "license": "CC0-1.0",
+    "source": "https://grab3d.com/models/buildings/corinthian-column/",
+    "download": "https://grab3d.com/dl/corinthian-column/corinthian-column.glb",
+    "sha256": "180fbe6601195332f5e979378e00d5bf4934b1fc588c84bd7c6b6ff9bc15cfe1"
+  },
+  {
+    "asset": "tavern-window-arched",
+    "author": "Grab3D",
+    "license": "CC0-1.0",
+    "source": "https://grab3d.com/models/buildings/tavern-window-arched/",
+    "download": "https://grab3d.com/dl/tavern-window-arched/tavern-window-arched.glb",
+    "sha256": "58842b678533446b68d904719bfee088ab27401f381e00a81fa5c41c1d923518"
+  },
+  {
+    "asset": "shoji-sliding-wall",
+    "author": "Grab3D",
+    "license": "CC0-1.0",
+    "source": "https://grab3d.com/models/buildings/shoji-sliding-wall/",
+    "download": "https://grab3d.com/dl/shoji-sliding-wall/shoji-sliding-wall.glb",
+    "sha256": "b67bceb6d0c9b4120ea9a7a8becf8a32dd4ed479c8c2e21ed2385c91a7488378"
+  },
+  {
+    "asset": "staircase",
+    "author": "Grab3D",
+    "license": "CC0-1.0",
+    "source": "https://grab3d.com/models/buildings/staircase/",
+    "download": "https://grab3d.com/dl/staircase/staircase.glb",
+    "sha256": "f1f24391848746ecf3a89902e870f09f48d3f60a9c44f8ee92db850fe2af5151"
+  },
+  {
+    "asset": "library-gallery-railing",
+    "author": "Grab3D",
+    "license": "CC0-1.0",
+    "source": "https://grab3d.com/models/buildings/library-gallery-railing/",
+    "download": "https://grab3d.com/dl/library-gallery-railing/library-gallery-railing.glb",
+    "sha256": "18db327fa7cff1e944a044240944ae85b602165c92f7785edc5ceb5cb6dbac41"
+  },
+  {
+    "asset": "oak_veneer_01",
+    "provider": "Poly Haven",
+    "license": "CC0-1.0",
+    "source": "https://polyhaven.com/a/oak_veneer_01",
+    "download": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/oak_veneer_01/oak_veneer_01_diff_1k.jpg",
+    "sha256": "c14681f72f59f17bff568cae7a837641443b607b899f0c279cd64a5638f877a7"
+  }
+]

@@ -1,0 +1,20 @@
+[
+  {
+    "asset": "Ridge Ornament Onigawara",
+    "provider": "3D Assets",
+    "license": "CC0-1.0",
+    "source": "https://3dassets.dev/assets/feudal-japan-castle-town-ridge-ornament-onigawara-39f11cb3",
+    "download": "https://cdn.3dassets.dev/assets/26606/v1/model.glb",
+    "input": "oni.glb",
+    "sha256": "e0f26cbb298ad2a101774ccc69fd47b141a74cc23b5a989b5a9b5b6e4edbf899"
+  },
+  {
+    "asset": "Roof Slates 03",
+    "provider": "Poly Haven",
+    "license": "CC0-1.0",
+    "source": "https://polyhaven.com/a/roof_slates_03",
+    "download": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/roof_slates_03/roof_slates_03_diff_1k.jpg",
+    "input": "RoofSlates.jpg",
+    "sha256": "ad7caff0fae22a67c2429021129840d3d9247ec4370bafadc2c031e1693fe8a9"
+  }
+]

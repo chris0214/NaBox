@@ -1,0 +1,35 @@
+{
+  "name": "Mid Century Lounge Chair",
+  "authors": {
+    "Kuutti Siitonen": "All"
+  },
+  "source": "https://polyhaven.com/a/mid_century_lounge_chair",
+  "license": "CC0-1.0",
+  "files": [
+    {
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/2k/mid_century_lounge_chair/mid_century_lounge_chair_2k.gltf",
+      "md5": "0c51ce1efaf9d2a6b96076fa291990a9",
+      "size": 2884
+    },
+    {
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/mid_century_lounge_chair/mid_century_lounge_chair_nor_gl_2k.jpg",
+      "md5": "fccce25a26792f315b2aaa548e1e175f",
+      "size": 2646290
+    },
+    {
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/mid_century_lounge_chair/mid_century_lounge_chair_diff_2k.jpg",
+      "md5": "c6b759bcd7a6bbe10b440184943355bd",
+      "size": 2444450
+    },
+    {
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/mid_century_lounge_chair/mid_century_lounge_chair_arm_2k.jpg",
+      "md5": "ab5ac337a69816af00923d7e6615e527",
+      "size": 2476056
+    },
+    {
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/mid_century_lounge_chair/mid_century_lounge_chair.bin",
+      "md5": "bded2f717792aefe222dca07633b94ce",
+      "size": 171384
+    }
+  ]
+}

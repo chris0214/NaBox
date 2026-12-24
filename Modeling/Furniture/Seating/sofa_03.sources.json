@@ -1,0 +1,35 @@
+{
+  "name": "Sofa 03",
+  "authors": {
+    "Fran Calvente": "All"
+  },
+  "source": "https://polyhaven.com/a/sofa_03",
+  "license": "CC0-1.0",
+  "files": [
+    {
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/2k/sofa_03/sofa_03_2k.gltf",
+      "md5": "67cc1d6881cebae11fca743195dfdf93",
+      "size": 4465
+    },
+    {
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/sofa_03/sofa_03_rough_2k.jpg",
+      "md5": "258efb972b9f20676a4cad3405f44ae6",
+      "size": 613551
+    },
+    {
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/sofa_03/sofa_03_nor_gl_2k.jpg",
+      "md5": "36144a51ab530b063d2f5f5e3c8dd0c2",
+      "size": 319647
+    },
+    {
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/sofa_03/sofa_03.bin",
+      "md5": "aeebfb9aed3b40300b0fb73f0e27830e",
+      "size": 228984
+    },
+    {
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/sofa_03/sofa_03_diff_2k.jpg",
+      "md5": "38aeca485a17eb8345a2e6a623d0294c",
+      "size": 563414
+    }
+  ]
+}

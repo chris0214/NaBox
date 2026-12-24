@@ -1,0 +1,22 @@
+[
+  {
+    "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/chinese_tea_table/chinese_tea_table_1k.gltf",
+    "size": 2793,
+    "md5": "742112f24cdcf8c357aacc8f255664e5"
+  },
+  {
+    "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/chinese_tea_table/chinese_tea_table.bin",
+    "size": 78792,
+    "md5": "8dcb405bff1e509e3c846278ce2f3ad9"
+  },
+  {
+    "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/chinese_tea_table/chinese_tea_table_nor_gl_1k.jpg",
+    "size": 548449,
+    "md5": "f3398ab803461ee8247b05ad9b9992ba"
+  },
+  {
+    "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/chinese_tea_table/chinese_tea_table_diff_1k.jpg",
+    "size": 447131,
+    "md5": "eec9f6e3d2c3f7335abd4760e3a30ba2"
+  }
+]

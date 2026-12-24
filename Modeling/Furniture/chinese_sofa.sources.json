@@ -1,0 +1,22 @@
+[
+  {
+    "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/chinese_sofa/chinese_sofa_1k.gltf",
+    "size": 2759,
+    "md5": "6ccb6fbfbedbb2a5c3ded708448d0784"
+  },
+  {
+    "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/chinese_sofa/chinese_sofa_diff_1k.jpg",
+    "size": 511164,
+    "md5": "6c7f09885790b40d7b21df59ec2e9952"
+  },
+  {
+    "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/chinese_sofa/chinese_sofa.bin",
+    "size": 29824,
+    "md5": "6d5166585d031df7e90cb264780ec5b8"
+  },
+  {
+    "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/chinese_sofa/chinese_sofa_nor_gl_1k.jpg",
+    "size": 472388,
+    "md5": "83753c91cce4ee813ef24a8863053d24"
+  }
+]

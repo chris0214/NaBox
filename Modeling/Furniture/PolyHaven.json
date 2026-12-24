@@ -1,0 +1,244 @@
+[
+  {
+    "id": "chinese_armchair",
+    "name": "Chinese Armchair",
+    "author": "Kirill Sannikov",
+    "source": "https://polyhaven.com/a/chinese_armchair",
+    "license": "CC0-1.0",
+    "sourceFiles": [
+      {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/chinese_armchair/chinese_armchair_1k.gltf",
+        "size": 2816,
+        "md5": "ecad26c95dbf2c7e631f848711700678"
+      },
+      {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/chinese_armchair/chinese_armchair_nor_gl_1k.jpg",
+        "size": 483304,
+        "md5": "ba905cf32062cf2869ec39f7adbb95b8"
+      },
+      {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/chinese_armchair/chinese_armchair.bin",
+        "size": 81428,
+        "md5": "7575b1f0e7de094e7c1cbebf610e5da0"
+      },
+      {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/chinese_armchair/chinese_armchair_diff_1k.jpg",
+        "size": 516908,
+        "md5": "5ae99f09fe8a767d4ecd49c86539d46d"
+      }
+    ]
+  },
+  {
+    "id": "chinese_sofa",
+    "name": "Chinese Sofa",
+    "author": "Kirill Sannikov",
+    "source": "https://polyhaven.com/a/chinese_sofa",
+    "license": "CC0-1.0",
+    "sourceFiles": [
+      {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/chinese_sofa/chinese_sofa_1k.gltf",
+        "size": 2759,
+        "md5": "6ccb6fbfbedbb2a5c3ded708448d0784"
+      },
+      {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/chinese_sofa/chinese_sofa_diff_1k.jpg",
+        "size": 511164,
+        "md5": "6c7f09885790b40d7b21df59ec2e9952"
+      },
+      {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/chinese_sofa/chinese_sofa.bin",
+        "size": 29824,
+        "md5": "6d5166585d031df7e90cb264780ec5b8"
+      },
+      {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/chinese_sofa/chinese_sofa_nor_gl_1k.jpg",
+        "size": 472388,
+        "md5": "83753c91cce4ee813ef24a8863053d24"
+      }
+    ]
+  },
+  {
+    "id": "chinese_stool",
+    "name": "Chinese Stool",
+    "author": "Kirill Sannikov",
+    "source": "https://polyhaven.com/a/chinese_stool",
+    "license": "CC0-1.0",
+    "sourceFiles": [
+      {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/chinese_stool/chinese_stool_1k.gltf",
+        "size": 2883,
+        "md5": "260547e2e492af393aedd6a6a460c3a1"
+      },
+      {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/chinese_stool/chinese_stool_diff_1k.jpg",
+        "size": 542758,
+        "md5": "10519c09d42b36c461540f3e727df211"
+      },
+      {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/chinese_stool/chinese_stool.bin",
+        "size": 40172,
+        "md5": "a2951579ea0f4421b754331fb748d6f2"
+      },
+      {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/chinese_stool/chinese_stool_nor_gl_1k.jpg",
+        "size": 629035,
+        "md5": "8b15a90085107867de316844cf03b3d7"
+      }
+    ]
+  },
+  {
+    "id": "chinese_tea_table",
+    "name": "Chinese Tea Table",
+    "author": "Kirill Sannikov",
+    "source": "https://polyhaven.com/a/chinese_tea_table",
+    "license": "CC0-1.0",
+    "sourceFiles": [
+      {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/chinese_tea_table/chinese_tea_table_1k.gltf",
+        "size": 2793,
+        "md5": "742112f24cdcf8c357aacc8f255664e5"
+      },
+      {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/chinese_tea_table/chinese_tea_table.bin",
+        "size": 78792,
+        "md5": "8dcb405bff1e509e3c846278ce2f3ad9"
+      },
+      {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/chinese_tea_table/chinese_tea_table_nor_gl_1k.jpg",
+        "size": 548449,
+        "md5": "f3398ab803461ee8247b05ad9b9992ba"
+      },
+      {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/chinese_tea_table/chinese_tea_table_diff_1k.jpg",
+        "size": 447131,
+        "md5": "eec9f6e3d2c3f7335abd4760e3a30ba2"
+      }
+    ]
+  },
+  {
+    "id": "modern_arm_chair_01",
+    "name": "Modern Arm Chair 01",
+    "author": "Vibrant Nordic",
+    "source": "https://polyhaven.com/a/modern_arm_chair_01",
+    "license": "CC0-1.0",
+    "sourceFiles": [
+      {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/modern_arm_chair_01/modern_arm_chair_01_1k.gltf",
+        "size": 5121,
+        "md5": "a5ce303bc2962fe98b733fcdfa5a842b"
+      },
+      {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/modern_arm_chair_01/modern_arm_chair_01_pillow_nor_gl_1k.jpg",
+        "size": 302377,
+        "md5": "6804f34108fcc755f0c84dd3c638270c"
+      },
+      {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/modern_arm_chair_01/modern_arm_chair_01_legs_nor_gl_1k.jpg",
+        "size": 560864,
+        "md5": "7cece7eccf75588af5b5df9b095d2c97"
+      },
+      {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/modern_arm_chair_01/modern_arm_chair_01_legs_diff_1k.jpg",
+        "size": 460937,
+        "md5": "778f1897e07ff81b2bc338f3d463ad1f"
+      },
+      {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/modern_arm_chair_01/modern_arm_chair_01.bin",
+        "size": 240728,
+        "md5": "5a8f2ea1c79ea484140e484b2a621670"
+      },
+      {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/modern_arm_chair_01/modern_arm_chair_01_pillow_diff_1k.jpg",
+        "size": 228851,
+        "md5": "2e4f64c633c3cb1656ad3eabdb3f0607"
+      }
+    ]
+  },
+  {
+    "id": "painted_wooden_bench",
+    "name": "Painted Wooden Bench",
+    "author": "Kirill Sannikov",
+    "source": "https://polyhaven.com/a/painted_wooden_bench",
+    "license": "CC0-1.0",
+    "sourceFiles": [
+      {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/painted_wooden_bench/painted_wooden_bench_1k.gltf",
+        "size": 2835,
+        "md5": "784a49250144aa5299a93c1f3b6968d7"
+      },
+      {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/painted_wooden_bench/painted_wooden_bench_diff_1k.jpg",
+        "size": 545216,
+        "md5": "60c7d0f34f52b1003345d318e35f468d"
+      },
+      {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/painted_wooden_bench/painted_wooden_bench_nor_gl_1k.jpg",
+        "size": 830104,
+        "md5": "08b74bebcff262c14beae35a4f7b3405"
+      },
+      {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/painted_wooden_bench/painted_wooden_bench.bin",
+        "size": 25444,
+        "md5": "ed331b50f955852f007313c1a75c2e2d"
+      }
+    ]
+  },
+  {
+    "id": "painted_wooden_cabinet_02",
+    "name": "Painted Wooden Cabinet 02",
+    "author": "Kirill Sannikov",
+    "source": "https://polyhaven.com/a/painted_wooden_cabinet_02",
+    "license": "CC0-1.0",
+    "sourceFiles": [
+      {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/painted_wooden_cabinet_02/painted_wooden_cabinet_02_1k.gltf",
+        "size": 6085,
+        "md5": "ab85664b46355d3fc455c115a2290d3e"
+      },
+      {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/painted_wooden_cabinet_02/painted_wooden_cabinet_02.bin",
+        "size": 39332,
+        "md5": "00b400f46d4a95cc51abfb1361b30184"
+      },
+      {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/painted_wooden_cabinet_02/painted_wooden_cabinet_02_nor_gl_1k.jpg",
+        "size": 526407,
+        "md5": "0af50294d21a0686a4bdfd4ef82da5c1"
+      },
+      {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/painted_wooden_cabinet_02/painted_wooden_cabinet_02_diff_1k.jpg",
+        "size": 560790,
+        "md5": "2f41fe301044d30f852ca526334b77a4"
+      }
+    ]
+  },
+  {
+    "id": "painted_wooden_shelves",
+    "name": "Painted Wooden Shelves",
+    "author": "Kirill Sannikov",
+    "source": "https://polyhaven.com/a/painted_wooden_shelves",
+    "license": "CC0-1.0",
+    "sourceFiles": [
+      {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/painted_wooden_shelves/painted_wooden_shelves_1k.gltf",
+        "size": 2858,
+        "md5": "00af5933b9b5abbc4cad88eede28225c"
+      },
+      {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/painted_wooden_shelves/painted_wooden_shelves_nor_gl_1k.jpg",
+        "size": 843073,
+        "md5": "2a1f2f0dd9fd556ca8809fd7a133bf3d"
+      },
+      {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/painted_wooden_shelves/painted_wooden_shelves.bin",
+        "size": 20680,
+        "md5": "964b327c4effc165624d160cdf2ee96c"
+      },
+      {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/painted_wooden_shelves/painted_wooden_shelves_diff_1k.jpg",
+        "size": 509573,
+        "md5": "42dc5354c0626a2e13619f8df6fc260f"
+      }
+    ]
+  }
+]

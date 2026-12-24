@@ -1,0 +1,22 @@
+[
+  {
+    "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/chinese_armchair/chinese_armchair_1k.gltf",
+    "size": 2816,
+    "md5": "ecad26c95dbf2c7e631f848711700678"
+  },
+  {
+    "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/chinese_armchair/chinese_armchair_nor_gl_1k.jpg",
+    "size": 483304,
+    "md5": "ba905cf32062cf2869ec39f7adbb95b8"
+  },
+  {
+    "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/chinese_armchair/chinese_armchair.bin",
+    "size": 81428,
+    "md5": "7575b1f0e7de094e7c1cbebf610e5da0"
+  },
+  {
+    "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/chinese_armchair/chinese_armchair_diff_1k.jpg",
+    "size": 516908,
+    "md5": "5ae99f09fe8a767d4ecd49c86539d46d"
+  }
+]
