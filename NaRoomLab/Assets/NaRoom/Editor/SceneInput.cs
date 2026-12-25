@@ -212,6 +212,7 @@ namespace NaRoom
 
         void SceneGUI(SceneView view)
         {
+            if(flyControl!=0 && flyView==view && (Event.current.isKey || Event.current.isMouse || Event.current.type==EventType.Used))return;
             if(SiteInput(view))return;
             if(!target || EditorApplication.isPlayingOrWillChangePlaymode ||
                 target.gameObject.scene!=SceneManager.GetActiveScene()) return;

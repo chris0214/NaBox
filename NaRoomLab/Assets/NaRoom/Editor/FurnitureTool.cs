@@ -25,7 +25,7 @@ namespace NaRoom
             swapCard=null;
             brush=null;cursor=null;decorId=0;decorMoving=false;
         }
-        string FurnitureAdvice()=>brush?"单击摆放  ·  Shift 连放  ·  R 旋转  ·  右键结束":
+        string FurnitureAdvice()=>brush?"单击摆放  ·  Shift 连放  ·  R 旋转  ·  Esc 结束":
             decorId!=0?"拖动家具  ·  R 旋转  ·  点侧栏图片预览换款":"点侧栏图片摆家具  ·  选中已有家具可移动或换款";
         bool OnlyFurniture()=>picked.Count!=0 && picked.All(id=>target.plan.decor.Any(f=>f.id==id));
         void ModulePanel()

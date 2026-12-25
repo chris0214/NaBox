@@ -90,7 +90,17 @@ namespace NaRoom
                     Debug.Log("VQA PASS Play Mode hinged door, sliding window, physical clearance, close");
                     EndOpeningTest(0);return;
                 }
-                door.Interact();win.Interact();
+                var prompt=Camera.main.GetComponent<NaBoxPrompt>();
+                Check(prompt,"one camera prompt");
+                foreach(var x in xs)
+                {
+                    var leaf=x.first;
+                    var point=leaf.GetComponent<Collider>().bounds.center;
+                    var direction=leaf.forward*(x.isWindow?-1:1);
+                    var hit=prompt.Pick(new Ray(point-direction*.7f,direction));
+                    Check(hit==x,"aim at "+x.name+" "+state);
+                    hit.Interact();
+                }
                 start=Time.time;
                 SessionState.SetInt(RunKey,state+1);
             }

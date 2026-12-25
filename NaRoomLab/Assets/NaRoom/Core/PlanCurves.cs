@@ -31,7 +31,7 @@ namespace NaRoom
         public PlanPoint NormalDir=>vertical?new PlanPoint(1,0):(Q-P).Unit.Left;
         public double Sweep=>-4*Math.Atan2(2*bow,(Q-P).Length);
         public double Radius=>bow==0?double.PositiveInfinity:Math.Abs((Q-P).Dot(Q-P)/(8*bow)+bow*.5);
-        internal PlanPoint Centre=>(P+Q)*.5+(Q-P).Unit.Left*(bow*.5-(Q-P).Dot(Q-P)/(8*bow));
+        public PlanPoint Centre=>(P+Q)*.5+(Q-P).Unit.Left*(bow*.5-(Q-P).Dot(Q-P)/(8*bow));
         // At most 5 degrees or 3 mm chord error for ordinary rooms.
         public int Steps=>bow==0?1:Math.Min(256,Math.Max(4,(int)Math.Ceiling(Math.Abs(Sweep)/
             Math.Min(Math.PI/36,2*Math.Acos(Math.Max(0,1-3/Radius))))));

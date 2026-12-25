@@ -3,7 +3,7 @@
 <p align="center">给 VRChat 地图作者用的 Unity 户型编辑器</p>
 
 <p align="center">
-  <a href="https://github.com/chris0214/NaBox/releases/download/v0.4.0/NaBox-0.4.0.unitypackage"><strong>下载 NaBox 0.4.0</strong></a>　·
+  <a href="https://github.com/chris0214/NaBox/releases/download/v0.5.0/NaBox-0.5.0.unitypackage"><strong>下载 NaBox 0.5.0</strong></a>　·
   <a href="Docs/Guide.md">使用指南</a>　·
   <a href="CHANGELOG.md">更新记录</a>
 </p>
@@ -19,7 +19,19 @@
 - **从零开始**　选「新建空白场景」，用「房间」拖出第一个矩形。
 - **在已有地图里搭建**　选一套样板，点「放入当前场景」。按 R 转向，左键放下。每栋房子都能单独编辑。
 
-房子搭好后，可以换上自己的材质，摆放静态家具，给门窗设置平开或推拉。接入 VRChat Worlds SDK 后，还能设置门窗同步和座位。
+选中家具或刷材质时，也可以按住右键环视，配合 **WASD** 移动。
+
+## 旧场景怎么更新门窗交互
+
+新放的门窗默认可以开关。旧场景和直接打开的样板需要更新一次。
+
+1. 导入新版，打开旧场景，先点「存副本」。
+2. 在工作台点 **更多 → 更新本场景门窗交互**。也可以用 Unity 菜单 **工具 → NaRoom → 更新本场景门窗交互**。
+3. 等编译结束，点「试走」，在 Game 视图里对准门扇或窗扇按 **E**。确认后保存副本。
+
+更新范围是当前场景的所有建筑和楼层，空门洞和门套保持原样。按 **Ctrl+Z** 可整批撤销。
+
+要让某扇门窗保持固定，更新后选中它，点「可交互 · 点击关闭」。从普通 Unity 工程迁入 VRChat Worlds 工程后，在目标场景再更新一次。
 
 ## 样板住宅
 

@@ -1,4 +1,4 @@
-#if UNITY_EDITOR
+#if UNITY_EDITOR && !COMPILER_UDONSHARP
 using UnityEngine;
 
 namespace NaRoom
@@ -34,6 +34,7 @@ namespace NaRoom
             view.transform.localPosition = Vector3.up*1.62f;
             eye = view.AddComponent<Camera>();
             eye.depth = 100;
+            NaBoxPrompt.Attach(eye,true);
             eye.nearClipPlane = 0.035f;
             eye.fieldOfView = 70;
             eye.clearFlags = CameraClearFlags.SolidColor;
@@ -47,14 +48,6 @@ namespace NaRoom
         {
             if (!body || !eye) return;
             if (Input.GetKeyDown(KeyCode.Escape)) UnityEditor.EditorApplication.isPlaying = false;
-            #if !UDONSHARP
-            if(Input.GetKeyDown(KeyCode.E) && Physics.Raycast(eye.transform.position,eye.transform.forward,
-                out var hit,2.5f,Physics.DefaultRaycastLayers,QueryTriggerInteraction.Collide))
-            {
-                var opening=hit.collider.GetComponentInParent<NaBoxOpening>();
-                if(opening)opening.Interact();
-            }
-#endif
             if (Input.GetMouseButton(1))
             {
                 yaw += Input.GetAxisRaw("Mouse X")*2.3f;
@@ -76,9 +69,7 @@ namespace NaRoom
         void OnGUI()
         {
             GUI.Box(new Rect(12,12,440,29),"NaRoom   ·   WASD 移动   /   右键环视   /   Esc 退出"
-#if !UDONSHARP
                 +"   /   E 开关门窗"
-#endif
             );
         }
     }

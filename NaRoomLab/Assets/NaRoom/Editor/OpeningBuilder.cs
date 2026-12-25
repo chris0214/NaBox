@@ -15,7 +15,6 @@ namespace NaRoom
         internal static FixtureMesh OperableFrame(Layout plan,Fixture f,bool physical)
         {
             var port=plan.PortalAt(f.anchor);
-            if(port.path.bow!=0)throw new LayoutError("弧墙只能装固定门窗，请先关闭交互。");
             if(physical)f.plain=true;
             var m=new FixtureMesh(f){openingFrame=true};
             m.joinery=m.Rich;
@@ -23,6 +22,26 @@ namespace NaRoom
             else m.Frame(port,plan);
             m.FollowOpening(port);
             return m;
+        }
+
+        // Both the visible sash and its low-poly collision follow the same
+        // unfolded stations. Rotate about the arc centre to slide on the track.
+        internal void WrapSash(Portal port,float edge,float track,Vector3 centre)
+        {
+            var offset=new Vector3(edge,0,track);
+            for(int i=0;i<points.Count;i++)points[i]+=offset;
+            FollowOpening(port);
+            for(int i=0;i<points.Count;i++)points[i]-=centre;
+        }
+
+        internal static Mesh SashCollider(Fixture f,Portal port,float span,float height,int sign,
+            float edge,float track,Vector3 centre)
+        {
+            var m=new FixtureMesh(f);
+            m.Box(new Vector3(sign*span*.5f,height*.5f,0),Vector3.right*(span-.008f),
+                Vector3.up*(height-.018f),Vector3.forward*.045f,Dark);
+            m.WrapSash(port,edge,track,centre);
+            return m.Bake("弧形扇碰撞");
         }
 
         internal static FixtureMesh MovingLeaf(Fixture f,float span,float h,int sign,int columns)
@@ -59,6 +78,17 @@ namespace NaRoom
             if(doc.openingParts==null || doc.openingParts.Count==0)return roots;
             var known=new HashSet<Component>(doc.openingParts);
             if(known.Any(c=>!c))throw new LayoutError("交互门窗的组件丢失，请先还原。");
+#if UDONSHARP
+            // Opening a plain Unity scene in Worlds creates a matching backing
+            // behaviour before we can rebuild. Only accept that exact pairing.
+            foreach(var proxy in known.OfType<NaBoxOpening>().ToArray())
+            {
+                var backing=UdonSharpEditorUtility.GetBackingUdonBehaviour(proxy);
+                if(backing && backing.gameObject==proxy.gameObject &&
+                    backing.programSource==UdonSharpEditorUtility.GetUdonSharpProgramAsset(typeof(NaBoxOpening)))
+                    known.Add(backing);
+            }
+#endif
             int count=0;
             foreach(var t in known.OfType<Transform>())
             {
@@ -74,16 +104,35 @@ namespace NaRoom
 #if UDONSHARP
         static void Prepare()
         {
-            var type=typeof(NaBoxOpening);
-            if(UdonSharpEditorUtility.GetUdonSharpProgramAsset(type))return;
-            var script=AssetDatabase.LoadAssetAtPath<MonoScript>("Assets/NaRoom/NaBoxOpening.cs");
-            if(!script)throw new LayoutError("请将 NaBoxOpening.cs 放回 Assets/NaRoom 文件夹。");
-            var program=ScriptableObject.CreateInstance<UdonSharpProgramAsset>();
-            program.sourceCsScript=script;
-            program.ScriptVersion=UdonSharpProgramVersion.CurrentVersion;
-            AssetDatabase.CreateAsset(program,AssetDatabase.GenerateUniqueAssetPath("Assets/NaBoxOpening.asset"));
-            AssetDatabase.SaveAssetIfDirty(program);
-            UdonSharp.Compiler.UdonSharpCompilerV1.CompileSync();
+            bool dirty=false;
+            void Ensure(System.Type type)
+            {
+                var current=UdonSharpEditorUtility.GetUdonSharpProgramAsset(type);
+                if(current)
+                {
+                    if(current.CompiledVersion!=UdonSharpProgramVersion.CurrentVersion)dirty=true;
+                    return;
+                }
+                var script=AssetDatabase.LoadAssetAtPath<MonoScript>("Assets/NaRoom/"+type.Name+".cs");
+                if(!script)throw new LayoutError("请将 "+type.Name+".cs 放回 Assets/NaRoom 文件夹。");
+                var program=ScriptableObject.CreateInstance<UdonSharpProgramAsset>();
+                program.sourceCsScript=script;
+                program.ScriptVersion=UdonSharpProgramVersion.CurrentVersion;
+                AssetDatabase.CreateAsset(program,AssetDatabase.GenerateUniqueAssetPath("Assets/"+type.Name+".asset"));
+                AssetDatabase.SaveAssetIfDirty(program);
+                dirty=true;
+            }
+            Ensure(typeof(NaBoxOpening));
+            Ensure(typeof(NaBoxHandle));
+            if(dirty)UdonSharp.Compiler.UdonSharpCompilerV1.CompileSync();
+        }
+
+        static void Bind(UdonSharpBehaviour proxy,bool door)
+        {
+            UdonSharpEditorUtility.CopyProxyToUdon(proxy);
+            var backing=UdonSharpEditorUtility.GetBackingUdonBehaviour(proxy);
+            backing.InteractionText=door?"开关门":"开关窗";
+            backing.proximity=2.5f;
         }
 #endif
         internal static void Attach(GameObject frame,Portal a,Fixture f,Material[] colors,
@@ -104,15 +153,26 @@ namespace NaRoom
             w-=2*b;h-=2*b;
             var pivot=new GameObject(door?"开关门":"开关窗");
             pivot.transform.SetParent(frame.transform,false);
-            pivot.transform.localPosition=pos+Vector3.up*(a.bottom*.001f+b);
-            pivot.transform.localRotation=Quaternion.LookRotation(Vector3.Cross(across,Vector3.up));
+            bool curved=a.path.bow!=0;
+            var centre=curved?new Vector3((float)a.path.Centre.x,0,(float)a.path.Centre.z)*.001f:Vector3.zero;
+            pivot.transform.localPosition=(curved?centre:pos)+Vector3.up*(a.bottom*.001f+b);
+            if(!curved)pivot.transform.localRotation=Quaternion.LookRotation(Vector3.Cross(across,Vector3.up));
             float side=(a.vertical?-1:1)*(f.reverse?-1:1);
-            float track=f.sliding?side*(a.thickness*.0005f+.094f):0;
-            int n=door?f.style:Mathf.Min(2,f.count);
+            if(curved)side=-Mathf.Sign((float)a.path.Sweep)*(f.reverse?-1:1);
+            float track=(curved?door:f.sliding)?side*(a.thickness*.0005f+.094f):0;
+            int n=door?f.style:curved?2:Mathf.Min(2,f.count);
             float span=w/n;
+            // A narrow strip at the jamb remains reachable when fully open.
+            // Do not steal pointer hits through the empty doorway.
             var area=pivot.AddComponent<BoxCollider>();
-            area.center=new Vector3(0,h*.5f,0);
-            area.size=new Vector3(w,h,Mathf.Max(.34f,Mathf.Abs(track)*2+.13f));
+            area.center=new Vector3(w*.5f-.02f,h*.5f,0);
+            area.size=new Vector3(.10f,h,Mathf.Max(.34f,Mathf.Abs(track)*2+.13f));
+            if(curved)
+            {
+                var edge=a.path.OnWall(a.right-b*1000-20);
+                area.center=new Vector3((float)edge.x*.001f,h*.5f,(float)edge.z*.001f)-centre;
+                area.size=new Vector3(.15f,h,.15f);
+            }
             area.isTrigger=true;
 #if UDONSHARP
             Prepare();
@@ -122,29 +182,47 @@ namespace NaRoom
 #endif
             action.shared=!f.localOnly;
             action.duration=f.DurationMs*.001f;
-            action.angle=f.sliding?0:-side*f.Swing;
-            action.travel=f.sliding?span:0;
+            action.isWindow=!door;
+            action.fixedSecond=curved && !door;
+            action.angle=curved?(float)(a.path.Sweep*span*1000/a.path.Length*Mathf.Rad2Deg)*(door?1:-1):
+                f.sliding?0:-side*f.Swing;
+            action.travel=!curved && f.sliding?span:0;
             for(int i=0;i<n;i++)
             {
                 int sign=i==0?1:-1;
                 var leaf=new GameObject(i==0?"左扇":"右扇");
                 leaf.transform.SetParent(pivot.transform,false);
-                leaf.transform.localPosition=new Vector3(-sign*w*.5f,0,track);
+                float rail=action.fixedSecond?sign*side*.043f:track;
+                float edge=mid*.001f-sign*w*.5f;
+                if(!curved)leaf.transform.localPosition=new Vector3(-sign*w*.5f,0,rail);
                 var model=FixtureMesh.MovingLeaf(f,span,h,sign,Mathf.Max(1,(f.count+n-1-i)/n));
+                if(curved)model.WrapSash(a,edge,rail,centre);
                 var mesh=model.Bake(leaf.name);meshes.Add(mesh);
                 leaf.AddComponent<MeshFilter>().sharedMesh=mesh;
                 leaf.AddComponent<MeshRenderer>().sharedMaterials=model.Slots.Select(s=>colors[s]??colors[0]).ToArray();
-                var box=leaf.AddComponent<BoxCollider>();
-                box.center=new Vector3(sign*span*.5f,h*.5f,0);
-                box.size=new Vector3(span-.008f,h-.018f,.045f);
+                if(curved)
+                {
+                    var body=FixtureMesh.SashCollider(f,a,span,h,sign,edge,rail,centre);
+                    meshes.Add(body);
+                    leaf.AddComponent<MeshCollider>().sharedMesh=body;
+                }
+                else
+                {
+                    var box=leaf.AddComponent<BoxCollider>();
+                    box.center=new Vector3(sign*span*.5f,h*.5f,0);
+                    box.size=new Vector3(span-.008f,h-.018f,.045f);
+                }
                 if(i==0){action.first=leaf.transform;action.restA=leaf.transform.localPosition;}
                 else {action.second=leaf.transform;action.restB=leaf.transform.localPosition;}
             }
 #if UDONSHARP
-            UdonSharpEditorUtility.CopyProxyToUdon(action);
-            var backing=UdonSharpEditorUtility.GetBackingUdonBehaviour(action);
-            backing.InteractionText=door?"开关门":"开关窗";
-            backing.proximity=2.5f;
+            Bind(action,door);
+            foreach(Transform leaf in pivot.transform)
+            {
+                var handle=leaf.gameObject.AddUdonSharpComponent<NaBoxHandle>();
+                handle.opening=action;
+                Bind(handle,door);
+            }
 #endif
             parts.AddRange(pivot.GetComponentsInChildren<Component>(true));
         }

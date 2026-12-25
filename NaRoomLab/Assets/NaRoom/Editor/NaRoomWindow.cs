@@ -115,6 +115,7 @@ namespace NaRoom
         void OnEnable()
         {
             SceneView.duringSceneGui += SceneGUI;
+            SceneView.beforeSceneGui += NavigateScene;
             SceneView.beforeSceneGui += PreviewModule;
             Camera.onPostRender += FinishPreviewCamera;
             EditorApplication.update += Tick;
@@ -129,6 +130,7 @@ namespace NaRoom
             ForgetPictures();
             EditorApplication.update -= Tick;
             SceneView.duringSceneGui -= SceneGUI;
+            SceneView.beforeSceneGui -= NavigateScene;
             SceneView.beforeSceneGui -= PreviewModule;
             Camera.onPostRender -= FinishPreviewCamera;
             Undo.undoRedoPerformed -= RefreshHistory;
@@ -214,6 +216,7 @@ namespace NaRoom
 
         void Cancel()
         {
+            StopFlying();
             wallOffer=null;
             Release();
             hover=pressed=default;

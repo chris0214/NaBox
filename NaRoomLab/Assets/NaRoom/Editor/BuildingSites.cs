@@ -35,6 +35,7 @@ namespace NaRoom
                 Material Asset(Material m)=>m && AssetDatabase.Contains(m)?m:null;
                 var p=new BuildingPlan{name=name,floors=docs.Select(x=>Copy(x.plan)).ToArray(),
                     wall=docs.Select(x=>Asset(x.plaster)).ToArray(),baseMat=docs.Select(x=>Asset(x.plinth)).ToArray()};
+                foreach(var floor in p.floors)SceneBuilder.EnableOpenings(floor);
                 p.center=Center(p.floors[0]);return p;
             }
             finally{if(!borrowed)EditorSceneManager.CloseScene(scene,true);}
@@ -231,6 +232,12 @@ namespace NaRoom
                 var labels=buildings.Select((d,i)=>string.IsNullOrEmpty(d.siteName)?"建筑 "+(i+1):d.siteName).ToArray();
                 int k=EditorGUILayout.Popup(index,labels);
                 if(k>=0 && k!=index){SwitchLevel(buildings[k]);return;}
+            }
+            if(Levels().Any(d=>d.plan.fixtures.Any(f=>f.Frame && !f.fixedPanel && !f.interactive &&
+                (f.kind==FixtureKind.Window || f.style>0))) && U.Action("更新本场景门窗交互"))
+            {
+                EditorApplication.delayCall+=UpdateSceneOpenings;
+                return;
             }
             if(U.Action(houseDetails?"收起整栋调整":"移动 / 旋转整栋"))houseDetails=!houseDetails;
             if(!houseDetails)return;

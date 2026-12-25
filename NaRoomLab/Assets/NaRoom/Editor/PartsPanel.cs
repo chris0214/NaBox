@@ -65,6 +65,7 @@ namespace NaRoom
                 var kind=(FixtureKind)slot;
                 draft=Fixture.Make(kind,kind==FixtureKind.Roof?2:kind==FixtureKind.Door || kind==FixtureKind.Window?1:0);
                 if(draft.CanDress) draft.craft=nextCraft;
+                if(draft.Frame){draft.interactive=true;draft.sliding=draft.craft==Craft.Kyoto;}
                 if(kind==FixtureKind.Roof && (nextCraft==Craft.Jiangnan || nextCraft==Craft.Kyoto))
                 {draft.style=3;draft.overhang=nextCraft==Craft.Jiangnan?660:720;draft.height=1900;}
                 if(kind==FixtureKind.Skirt && nextCraft!=Craft.Original) draft.style=1;
@@ -103,6 +104,7 @@ namespace NaRoom
             if(f.kind==FixtureKind.Window){f.count=preset.count;f.rows=preset.rows;}
             if(f.kind==FixtureKind.Roof && (f.style==0 || index==0))f.height=preset.height;
             if(f.kind==FixtureKind.Door && index==0)f.interactive=false;
+            if(f.kind==FixtureKind.Door && f.style==0 && index>0)f.interactive=!f.fixedPanel;
             f.style=index;
             return f;
         }
@@ -164,7 +166,7 @@ namespace NaRoom
                 case FixtureKind.Column: return "点地面立柱，侧栏可调高度和粗细。";
                 case FixtureKind.Beam: return "从梁的一端拖到另一端，靠近柱心自动吸附。";
                 case FixtureKind.Roof: return
-                    roomRoof?"逐个点房间盖顶，右键结束。拖矩形可自由盖顶。":"点任一房间贴合整层，或拖矩形自由盖顶。";
+                    roomRoof?"逐个点房间盖顶，Esc 结束。拖矩形可自由盖顶。":"点任一房间贴合整层，或拖矩形自由盖顶。";
                 default: return draft.style==3?"从旋转中心向外拖出半径。":"从楼梯起点沿上楼方向拖出第一段。";
             }
         }

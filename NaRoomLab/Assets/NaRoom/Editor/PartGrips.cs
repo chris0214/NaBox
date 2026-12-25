@@ -87,6 +87,9 @@ namespace NaRoom
             previewCamera=view.camera;
             mutedRenderer=renderer;
             mutedRenderer.forceRenderingOff=true;
+            if(draft.Frame)
+                foreach(var child in renderer.GetComponentsInChildren<Renderer>())
+                    if(child!=renderer && !child.forceRenderingOff){child.forceRenderingOff=true;movingProps.Add(child);}
         }
 
         PartGrip pulled;

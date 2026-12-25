@@ -63,6 +63,7 @@ namespace NaRoom
             Add("多选与组合",()=>ChooseTool(v,BatchTool));
             Add(Top(v)?"平面图层":"空间视图",()=>ViewMenu(v,Top(v)));
             Add("门洞",()=>StudioMode(Mode.Door));
+            Add("更新本场景门窗交互",UpdateSceneOpenings);
             foreach(int slot in new[]{2,5,6}) Add(PartNames[slot],()=>StudioPart(slot));
             Add("白盒推拉",()=>{StudioMode(Mode.Box);SelectBoxTool(0);});
             Add("积木笔",()=>{StudioMode(Mode.Box);SelectBoxTool(2);});
@@ -314,10 +315,10 @@ namespace NaRoom
                 }
                 if(paint)
                 {
-                    string msg=error??(swapCard || stagingPart?"预览中   ·   在侧栏确认，Esc 取消":Advice(top));
+                    string msg=flyView==view?"右键环视   ·   WASD 移动   ·   QE 升降   ·   Shift 加速":error??(swapCard || stagingPart?"预览中   ·   在侧栏确认，Esc 取消":Advice(top));
                     if(!target.above && (!target.below?AddStoreyButton:new Rect(left+116,57,w>=895?65:0,32)).Contains(mouse) && !dragging && error==null)
                         msg="保留室内门和窗，外门和家具留在本层。已连接的楼梯自动开洞。";
-                    if(error==null && hint!=null && (mode==Mode.Finish || hint.StartsWith("已保存 ")) && !dragging)msg=hint;
+                    if(!flyView && error==null && hint!=null && (mode==Mode.Finish || hint.StartsWith("已保存 ")) && !dragging)msg=hint;
                     if(error==null && dragging && origin!=null && preview!=null && gesture==Mode.Push && !pressed.Solid)
                     {
                         var change=from a in origin.rooms.OrderBy(r=>r.x0).ThenByDescending(r=>r.z1).Select((r,i)=>(r,i))

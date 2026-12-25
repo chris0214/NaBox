@@ -51,6 +51,11 @@ namespace NaRoom
                 span=p.right-p.left;rise=p.top-p.bottom;sill=p.bottom;wrapGlass=false;
             }
             f.id=f.anchor=f.roofScope=f.x=f.z=f.endX=f.endZ=0;
+            if(f.Frame && !f.fixedPanel && (f.kind==FixtureKind.Window || f.style>0))
+            {
+                if(!f.interactive && f.craft==Craft.Kyoto)f.sliding=true;
+                f.interactive=true;
+            }
             draft=f;
         }
 

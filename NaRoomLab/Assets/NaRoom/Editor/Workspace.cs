@@ -85,7 +85,7 @@ namespace NaRoom
             }
             if(studio && target.plan.rooms.Count==0 && mode==Mode.Smart)return "点「房间」后拖出第一间。中键平移，滚轮缩放。";
             if(target.plan.rooms.Count==0) return "按住鼠标左键拖一个矩形，松手建第一间房。";
-            if(studio)return top?"点选后拖墙   ·   中键平移   ·   滚轮缩放":sectionView?"近侧外墙暂时隐藏   ·   点「补回墙」恢复":"先选墙再拖动   ·   Alt + 左键环视";
+            if(studio)return top?"点选后拖墙   ·   中键平移   ·   滚轮缩放":sectionView?"近侧外墙暂时隐藏   ·   点「补回墙」恢复":"右键环视   ·   按住右键 + WASD 移动";
             return top?"空地拖出房间   ·   点外墙加一间   ·   拖墙改大小":"直接拖墙面或白盒   ·   Tab 回平面";
         }
 
@@ -117,7 +117,7 @@ namespace NaRoom
             if(Event.current.type==EventType.ValidateCommand && !EditorGUIUtility.editingTextField) return;
             if(EditorApplication.isPlayingOrWillChangePlaymode)
             {
-                EditorGUILayout.HelpBox("试走时点入 Game 视图，用 WASD 移动，按住右键环视。Esc 结束。",MessageType.Info);
+                EditorGUILayout.HelpBox("点入 Game 视图，WASD 移动，右键环视，E 开关门窗，Esc 结束。",MessageType.Info);
                 return;
             }
             if(sceneId!=UnityEngine.SceneManagement.SceneManager.GetActiveScene().handle || !target && SceneBuilder.Active()) Refresh();
@@ -267,6 +267,7 @@ namespace NaRoom
 
         void Tick()
         {
+            FlyTick();
             if(!roam || !eyeView) return;
             double now=EditorApplication.timeSinceStartup;
             float dt=Mathf.Min(.05f,(float)(now-lastTime));

@@ -33,6 +33,7 @@ namespace NaRoom
             if(style==f.craft) return;
             bool newWork=f.id==0 && f.craft==Craft.Original;
             f.craft=style;
+            if(f.Frame && f.id==0)f.sliding=style==Craft.Kyoto;
             if(newWork && f.kind==FixtureKind.Roof && (style==Craft.Jiangnan || style==Craft.Kyoto))
             {
                 if(f.overhang==250) f.overhang=style==Craft.Jiangnan?660:720;

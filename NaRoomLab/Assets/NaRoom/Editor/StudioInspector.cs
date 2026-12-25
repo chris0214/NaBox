@@ -284,23 +284,25 @@ namespace NaRoom
         }
         bool OpeningOptions()
         {
-            if(!draft.Frame || draft.kind==FixtureKind.Door && draft.style==0)return false;
-            var f=draft;
-            if(partID!=0 && target.plan.PortalAt(f.anchor).path.bow!=0)
+            if(!draft.Frame)return false;
+            if(draft.kind==FixtureKind.Door && draft.style==0)
             {
-                U.Note("弧墙使用固定门窗。直墙和斜墙可以开合。");
+                U.Note("门套没有门扇。选择单门或双门就能开关。");
                 return false;
             }
+            var f=draft;
+            bool curved=partID!=0 && target.plan.PortalAt(f.anchor).path.bow!=0;
             if(U.Action(f.Operable?"可交互 · 点击关闭":"启用开合交互",f.Operable))
             {
-                f.interactive=!f.interactive;
+                f.interactive=!f.interactive;f.fixedPanel=!f.interactive;
                 if(f.interactive && f.craft==Craft.Kyoto)f.sliding=true;
                 RevisePart(f);return true;
             }
             if(!f.Operable)return false;
-            int way=U.Options(new[]{"平开","推拉"},f.sliding?1:0,2);
+            int way=curved?-1:U.Options(new[]{"平开","推拉"},f.sliding?1:0,2);
             if(way>=0)f.sliding=way==1;
-            if(f.sliding)U.Note("门窗沿墙面向外滑，请在旁边留出一扇的宽度。");
+            if(curved)U.Note(f.kind==FixtureKind.Door?"沿弧墙推拉，请留出侧面的滑动空间。":"沿弧墙推拉，左窗扇滑到右扇后方。");
+            else if(f.sliding)U.Note("门窗沿墙面向外滑，请在旁边留出一扇的宽度。");
             else
             {
                 int angle=EditorGUILayout.IntSlider("开合角度 (°)",f.Swing,15,110);
@@ -311,7 +313,7 @@ namespace NaRoom
 #if UDONSHARP
             int sync=U.Options(new[]{"所有人同步","仅自己"},f.localOnly?1:0,2);
             if(sync>=0)f.localOnly=sync==1;
-            U.Note("在 VRChat 里对准门窗使用交互键。");
+            U.Note("试走时对准门窗按 E。在 VRChat 里使用交互键。");
 #else
             U.Note("试走时对准门窗按 E。安装 Worlds SDK 后重新生成可在 VRChat 使用。");
 #endif
